@@ -303,3 +303,6 @@
 - [x] First real `/bx:evolve` run on bx 2.22.0 (S73): 32 releases, 25 docs pages, 5 findings, 5 allowlist candidates; `consolidate.py` exit 0 - docs/upstream/state.json, docs/upstream/pain-points.json
 - [x] Regenerated the pinned capability inventory, 435 → 461 (S73) - bx/skills/evolve/capabilities.json
 - [x] `/bx:evolve --fix` pass (S73): 4 findings applied, 4 allowlist rows added, bx 2.22.1 - README.md, workflow.md, bx/skills/{arch,tests,clean,seo,evolve}/SKILL.md, bx/skills/evolve/references/scan-docs.md
+- [x] Pushed bx 2.22.1 to origin/main (S73 cont.) - `d524987`
+- [x] `/bx:seo` gap review against the 2026 SEO/GEO research report (S73 cont.) - docs/STATUS.md Next Steps 9
+- [x] GSC ADC re-auth with webmasters.readonly + cloud-platform scopes (S73 cont.)

@@ -310,3 +310,17 @@
 **Next session should:**
 - Fix the two mis-joined matches in `consolidate.py` and persist `allowlist_candidates` into `--fix` (Next Steps 4)
 - Push 2.22.1, then Next Steps 1 (horowell `--full` history, then the `/bx:seo` end-to-end run)
+
+### Session 73 (cont.) - 2026-12-17
+**What happened:**
+- Pushed bx 2.22.1 (`d524987`); the pre-push version-bump guard passed.
+- Reviewed `/bx:seo` against `reports/SEO and GEO best practices 2026.md` and the gap section of `bx_seo_current_state.md`, by search over the skill files (SKILL.md was not read end to end). 2.20.0 already ships the report's top five and nearly all "fixes owed regardless".
+- Remaining gaps recorded in Next Steps 9: uncrawlable/empty-anchor links, `startRow` pagination, near-duplicate content, eval fixtures, opt-in prompt panel and server-log modes.
+- User re-ran `gcloud auth application-default login` with the webmasters.readonly and cloud-platform scopes; no project config sets `adc_credentials_path`. The token was not probed against the API.
+
+**Files created/modified:**
+- `docs/STATUS.md` - pushed state, GSC re-auth, `/bx:seo` gap list
+
+**Next session should:**
+- `claude plugin update bx`, then run `/bx:seo` end to end from `C:\Development\projects\burakarik6`
+- Fix the two mis-joined `consolidate.py` matches and persist `allowlist_candidates` (Next Steps 4)

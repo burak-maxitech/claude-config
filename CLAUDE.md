@@ -1,7 +1,7 @@
 <!-- bx-doc-schema: 2 -->
 # CLAUDE.md
 
-Last Updated: 2026-12-17 (Session 73) — first real `/bx:evolve` run on 2.22.0 and its `--fix` pass; bx 2.22.1
+Last Updated: 2026-12-17 (Session 73 cont.) — bx 2.22.1 pushed after the first real `/bx:evolve` run; GSC re-authed; `/bx:seo` gap review recorded
 
 ## Project Overview
 
