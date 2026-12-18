@@ -3,6 +3,9 @@
 *~
 __pycache__/
 
+# /bx:evolve per-run working files (lane output, probe, consolidation result)
+docs/upstream/.run/
+
 # Machine-local Claude Code settings (permissions, etc.) — each machine keeps its own
 .claude/settings.local.json
 

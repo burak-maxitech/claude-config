@@ -2,6 +2,35 @@
 
 All notable changes to the `bx` plugin, newest first. Versioning follows [semver](https://semver.org). The `version` field in `bx/.claude-plugin/plugin.json` is the plugin's **update cache key**: users receive an update only when it changes, so every change under `bx/` must bump it (automated by `/bx:save`'s commit checkpoint).
 
+## 2.22.0 — 2026-12-17
+
+`/bx:evolve`: Step 3 (consolidate, hash, match against the decision log) and Step 6 (watermark advance) are now a script, not prose the orchestrator carries out by hand.
+
+### Why
+Step 3 was a same-source dedup, two hashes per finding, a three-level lookup and six decision branches, all deterministic work on JSON, and a hand-join was already needed once (S61). `/bx:clean` and the `/bx:save` size budget showed that prose rules of this kind do not converge across reruns while exact commands do.
+
+### Added
+- **`scripts/consolidate.py`**: reads the lanes' saved output, removes sentinels and malformed findings, merges same-source and cross-lane duplicates, computes `finding_id` and `source_content_hash`, matches each finding (exact id, then `source_url`, then pain id), applies the branch for the stored decision, appends new `open` entries, advances the watermark, validates with `check-state.py` in a throwaway folder and replaces `docs/upstream/state.json` atomically. A state that fails validation is not written (exit 3). Without `--write` it is a dry run.
+- **`tests/test_consolidate.py`**: 35 tests. The phase-2 fixture's hand-derived outcome (written for 2.11.0) is the first test class, and the script reproduces it.
+- `docs-page-hashes.py --out <file>` saves the probe's JSON for the script.
+- Per-run working files live in the git-ignored `docs/upstream/.run/` (`lanes.json`, `probe.json`, `result.json`).
+
+### Changed
+- SKILL.md Step 3 is now: save the lane output verbatim, run the script, read the result. It lists the rules the script implements and the three judgment calls that stay with the orchestrator. Step 4 renders from `result.json`; Step 6 is done by the script.
+- Checkpoints 1 and 3 are one write, in every run (`state-schema.md`, Update mechanics). In a `--fix` run the watermark therefore advances before the pass, which is safe because every undecided finding is already stored as `open`. Checkpoint 2 re-reads the file first.
+- The pain registry is written at Step 3.1, before the script, because the script validates against it.
+
+### Decided where the prose was silent
+- **`source_url` tie-break** (the open 2.12.x item): with several stored entries on one URL, the one sharing the most files wins, then the same class, then log order, and the choice is reported.
+- A pain-id match prefers an `open` or `deferred` entry, then the newest.
+- An entry appended in this run is never a `source_url` or pain-id target (found by a test: two new findings from one release were collapsing into one).
+- Cross-lane corroboration is mechanical (same capability and class); the absorbed finding stays visible in the result's `absorbed` list.
+- A re-emitted `open` entry keeps its stored edit; the live one is reported beside it.
+- The changelog watermark never moves backwards.
+
+### Not verified by running
+- The script was run on the phase-2 fixture, on the live `state.json` with no lane output (61 decisions, byte-identical result) and with the live probe file. A full `/bx:evolve` run on 2.22.0, with real lane agents writing `lanes.json`, has not happened: the skill is user-invoked. The next run is a full docs scan regardless (inventory drift, 435 pinned and 461 live).
+
 ## 2.21.1 — 2026-12-17
 
 `/bx:evolve`: the docs-page probe no longer treats the docs site's own preamble as page content.

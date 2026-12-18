@@ -39,7 +39,7 @@ The four categories the script derives, for the record (the script is the owner;
 
 ### 0.3 — Pain points (registry-backed)
 
-Read CLAUDE.md `## Known Issues / Blockers` and `docs/STATUS.md` `## Next Steps` (doc schema v2 moved Next Steps there in S56; on a repo without `docs/STATUS.md`, read CLAUDE.md's `## Next Steps` instead). Read `docs/upstream/pain-points.json` if it exists (missing → start from an empty registry). Derive each item's lead and match it to the registry exactly as `bx/skills/evolve/references/state-schema.md`'s **Pain registry** section prescribes — that section owns the lead rule, the significant-word rule, the three-step match and the retire rule; do not improvise a slug. Keep the updated registry in context: it is written at Checkpoint 1 (Step 4), never here.
+Read CLAUDE.md `## Known Issues / Blockers` and `docs/STATUS.md` `## Next Steps` (doc schema v2 moved Next Steps there in S56; on a repo without `docs/STATUS.md`, read CLAUDE.md's `## Next Steps` instead). Read `docs/upstream/pain-points.json` if it exists (missing → start from an empty registry). Derive each item's lead and match it to the registry exactly as `bx/skills/evolve/references/state-schema.md`'s **Pain registry** section prescribes — that section owns the lead rule, the significant-word rule, the three-step match and the retire rule; do not improvise a slug. Keep the updated registry in context: it is written at Step 3.1, beside the lane output, never here.
 
 The `pain_point_list` for Step 2 is the list of active registry entries as `{id, text}`. A finding that addresses a pain point is surfaced even without a direct capability-inventory match, and its `affected_capability` is `bx:pain/<id>` with the id copied verbatim.
 
@@ -72,10 +72,10 @@ A lane whose watermark already equals its head has nothing to scan, and dispatch
 - **docs** — probe the allowlist's page hashes, from the repo root:
 
   ```
-  python -I bx/skills/evolve/scripts/docs-page-hashes.py --state docs/upstream/state.json --allowlist bx/skills/evolve/references/scan-docs.md --inventory-file bx/skills/evolve/capabilities.json
+  python -I bx/skills/evolve/scripts/docs-page-hashes.py --state docs/upstream/state.json --allowlist bx/skills/evolve/references/scan-docs.md --inventory-file bx/skills/evolve/capabilities.json --out docs/upstream/.run/probe.json
   ```
 
-  (add `--full` under `--full`). It reads every allowlisted page's markdown rendering into a hash — none of it into context — and prints `pages_to_scan`: changed pages, pages with no stored hash, pages whose probe failed, or every page when `inventory_changed` is true. The lane is **current** when `pages_to_scan` is empty. Keep the printed `pages`, `inventory_hash` and counts for Step 2's context block, Step 6 and the report. A probe that fails outright (non-zero exit, no JSON) means dispatch the lane with every allowlisted page — exactly as before 2.12.0.
+  (add `--full` under `--full`). `--out` saves the same JSON it prints, for Step 3's script. It reads every allowlisted page's markdown rendering into a hash — none of it into context — and prints `pages_to_scan`: changed pages, pages with no stored hash, pages whose probe failed, or every page when `inventory_changed` is true. The lane is **current** when `pages_to_scan` is empty. Keep the printed `pages`, `inventory_hash` and counts for Step 2's context block, Step 6 and the report. A probe that fails outright (non-zero exit, no JSON) means dispatch the lane with every allowlisted page — exactly as before 2.12.0.
 - **community** — current when `community_checked_at` is today's date (`--no-community` still wins: that is `skipped`, not `current`). Since 2.12.0 this lane is a discovery feed (`scan-community.md`): it emits no findings, only `allowlist_candidates`.
 
 A current lane is not dispatched. Record `lane_status: current` for it; Step 3 treats it as having returned no findings, Step 6 leaves its watermark field unchanged (it already equals the head), and the report renders it per `report-template.md`. Carried-forward entries are unaffected — `--fix` gates them from stored state, so a run with all three lanes current is a pure fix pass. State this in the Step 0.4 line when it applies, e.g. `Lanes current: docs, community (checked today); changelog head 2.1.306 = watermark.`
@@ -114,46 +114,79 @@ Instruct each agent to **first Read** its own scan reference file (`upstream-cha
 
 ---
 
-## Step 3 — Consolidate + Compute Hashes + Gate
+## Step 3 — Consolidate (one script run)
 
-After all lane agents return (wait for all three Agent calls to complete):
+After every dispatched lane has returned, consolidation is a single run of `bx/skills/evolve/scripts/consolidate.py`. Until bx 2.22.0 this step was prose the orchestrator carried out by hand: a dedup pass, two hashes per finding, a three-level lookup against the decision log and six decision branches. It is deterministic work on JSON, a hand-join was already needed once (S61), and this repo's experience is that prose rules of this kind do not converge across reruns. **Do not redo any of it by hand, and do not edit `docs/upstream/state.json` yourself in this step.** 3.3 lists the rules so the result can be read and the script reviewed.
 
-### 3.1 — Collect lane outputs
+### 3.1 — Save the lane output
 
-Record each lane's `lane_status` (ok / degraded / unavailable / skipped). These govern watermark advancement (Step 6) and the report footer (Step 4). Also collect every lane's `allowlist_candidates` into one de-duplicated list (by canonical URL), and add any official page the orchestrator itself fetched outside the pinned allowlist during this run — the S53 lesson was that most Tier-1 value came from exactly such pages, and a candidate that lives only in a scan note is never acted on. The list renders in the footer and feeds `--fix` (`fix-mode-evolve.md`, *Allowlist candidates*).
+Write `docs/upstream/.run/lanes.json` with the Write tool (the folder is git-ignored; the file is this run's input and stays there for debugging). One object per lane:
 
-**Sentinels exit the pipeline here.** A `lane-unavailable-*` finding is a lane-health report, not a finding: record the lane's `lane_status: unavailable`, stash its `upstream_delta` (the verbatim errors) for the report's Section 1 lane row, and REMOVE it from the finding set. Nothing downstream of 3.1 — hashing, gating, decision log, fix mode — ever sees a sentinel; every downstream sentinel rule is entailed by this one.
+```json
+{
+  "changelog": {"lane_status": "ok", "findings": [], "newest_version_seen": "2.1.320",
+                "gap_after": null, "gap_before": null, "gap_closed": false, "allowlist_candidates": []},
+  "docs":      {"lane_status": "ok", "findings": [], "pages_failed": [], "allowlist_candidates": []},
+  "community": {"lane_status": "ok", "findings": [], "allowlist_candidates": []},
+  "orchestrator": {"allowlist_candidates": []}
+}
+```
 
-### 3.2 — Same-source dedup, then compute finding_id and source_content_hash
+- Copy each lane's findings **verbatim**, every field, a `lane-unavailable-*` sentinel included. Do not drop, merge, reword or pre-filter a finding: the script counts what it removes, and a finding removed here is counted nowhere.
+- Copy the footer keys shown, with the lane's own values. `allowlist_candidates` entries stay as the lane wrote them (`<url> — <reason>`).
+- A lane Step 1.5 marked current is `{"lane_status": "current"}`; a lane skipped by `--no-community` is `{"lane_status": "skipped"}`.
+- `orchestrator.allowlist_candidates` holds any official page you fetched yourself outside the pinned allowlist during this run (the S53 lesson: most Tier-1 value came from exactly such pages, and a candidate that lives only in a scan note is never acted on).
 
-**Dedup first, hash second.** Before hashing, collapse same-run findings that describe one upstream change under two improvised capability strings: two findings with the same `class`, whose canonical `source_url` is identical AND whose `affected_files` sets intersect, are one finding. Keep the one from the higher-authority lane (changelog > docs > community; within a lane, the higher `severity_weight × certainty`, with `severity_weight` high = 3, medium = 2, low = 1 as the scan files define it), take the union of `affected_files`, set its stored `citation` to the distinct citations joined by ` · ` (one URL when they are identical), keep the kept finding's `upstream_delta` (it becomes the entry's `title`; the other's delta is carried into the report's detail block only), and, when the absorbed finding's capability was a `bx:pain/<id>`, append `(also addresses bx:pain/<id>)` to the kept finding's `upstream_delta` so the pain coverage survives in the title and the log. Count the collapse in the footer ("N same-source collapses"). Findings that share a URL but differ in `class` or touch disjoint files stay separate — one release can legitimately rename a flag (breakage) and add a feature (opportunity), and merging them would hide the second claim. Community findings never merge into Tier-1 ones. **Apply 3.5's cross-lane corroboration rule here as well, before hashing** — 3.5 defines that rule; it is not a separate pass after 3.4, so no finding receives a 3.4 outcome and is then merged away.
+In the same turn, write the updated pain registry from Step 0.3 to `docs/upstream/pain-points.json` (shape and key order: state-schema's **Pain registry** section). The script reads the active ids from it and validates the new state against it, so it must be on disk first.
 
-For every surviving finding (all `finding_id: null` after Step 3.1's sentinel removal), compute both hashes via `Bash(python:*)`. Run the ENTIRE batch in ONE python invocation — shell state does not persist between Bash calls, so splitting across calls loses the results. Pass findings as a heredoc or inline JSON string; print computed pairs.
+### 3.2 — Run the script
 
-The normative hash snippets are defined in `bx/skills/evolve/references/state-schema.md` (finding_id computation section and source_content_hash normalization section). Use them exactly. Do not reimplement.
+```
+python -I bx/skills/evolve/scripts/consolidate.py --state docs/upstream/state.json --lanes docs/upstream/.run/lanes.json --inventory-file bx/skills/evolve/capabilities.json --pain-file docs/upstream/pain-points.json --probe docs/upstream/.run/probe.json --out docs/upstream/.run/result.json --write
+```
 
-### 3.3 — Relevance spot-check
+Leave `--probe …` out when Step 1.5's probe failed outright or did not run; add `--full` under `--full`. The script prints the result and saves it to `result.json`. Its exit code decides what happens next:
 
-The relevance gate is applied lane-side. Spot-check **after 3.4's lookup** (3.4 runs first; this step keeps its number for the report's sake): drop any finding that 3.4 matched to no stored entry — neither by exact `finding_id` nor by `source_url` — and whose `affected_capability` intersects neither the capability inventory nor the pain-point list. "Intersects" means exact string equality with an inventory entry after normalization, or, for `bx:pain/<id>`, that `<id>` is in the pain-point list. A finding that 3.4 matched to a stored entry is relevant by that match: its reworded capability string is exactly what the `source_url` rule exists to forgive. This catches improvised lane output that slipped through.
+- **0** — `docs/upstream/state.json` now holds this run's decision log **and** its advanced watermark (Checkpoints 1 and 3 of state-schema's Update mechanics, in one validated, atomic write). Go to Step 4.
+- **3** — the new state failed `check-state.py`. Nothing was written. Report `validation.output` verbatim as a validation failure, render the report from the result with a line saying state was not saved, and stop before Step 5.
+- **2** — the lanes file or another input is malformed; `error` says what. Fix the lanes file and run again. Never work around it by editing state.
 
-### 3.4 — Decision-log filter
+### 3.3 — The rules the script implements
 
-For each consolidated finding, look up its computed `finding_id` in the stored `decisions` array. **If there is no exact match, look for a stored entry with the same canonical `source_url` whose `affected_files` intersects the live finding's** — an entry whose `affected_files` is empty or absent (a legacy entry, or any entry stored without files) matches on `source_url` alone when the live finding's class equals the stored class. A match found this way is the same finding under a reworded capability string: adopt the stored entry's `finding_id`, `affected_capability` and `decision` for everything below, keep the stored entry (never append a second one), and count it in the footer as "N matched to a stored entry by source_url".
+In this order. Counts named here are keys of the result's `filters` object.
 
-**Pain-id match (third lookup).** If neither matched and the live finding's `affected_capability` is `bx:pain/<id>`, look for a stored entry with that same `bx:pain/<id>` capability, any `source_url`. A pain id names one concern, so a later release that addresses it again is the same finding under a new citation, not a new finding (S61: `dadac845` v2.1.183 and `6712a71e` v2.1.304 were one edit, joined by hand). On a match: keep the stored entry's `finding_id`, `source_url` and `source_content_hash` (they key the entry; the hash comparison below is skipped — a different release is not "the source changed"), append the live `source_url` to the stored `citation` with ` · ` if not already present, and count it in the footer as "N matched to a stored entry by pain id". Then: stored `applied` or `rejected` → suppress, as the unchanged-hash branches below do; stored `open` or `deferred` → adopt the entry and surface it per its branch, refreshing the four edit fields from the live finding when the stored ones are null (Rule 6) — a non-null stored edit is kept, with the live `proposed_edit` carried into the report's detail block only. A live finding under a capability string and a stored entry under a pain id are not joined by this rule even when their files coincide; that remains orchestrator judgment, noted in the footer when exercised.
+1. **Sentinels leave first.** A `lane-unavailable-*` finding sets its lane to `unavailable`, its `upstream_delta` goes to `unavailable_detail` for the report's Section 1 row, and every other finding from that lane is dropped. Nothing later sees a sentinel.
+2. **Malformed findings are set aside**, never stored: a class outside the three, no `source_url`, a capability that is not a `bx:` string, empty `affected_files`, a bad severity or certainty. They are listed in `malformed_findings` with the reason.
+3. **Same-source dedup** (`same_source_collapses`). Findings with the same class and canonical `source_url` whose `affected_files` intersect are one finding. Kept: the higher-authority lane (changelog > docs > community), then the higher `severity_weight × certainty` (high 3, medium 2, low 1). The kept finding takes the union of the files and the distinct citations joined by ` · `; when an absorbed finding was a `bx:pain/<id>`, `(also addresses bx:pain/<id>)` is appended to the kept `upstream_delta`. Same URL with a different class, or with disjoint files, stays separate. A community-tier finding never merges into an official one.
+4. **Cross-lane corroboration** (`cross_lane_merges`). A docs finding with the same `affected_capability` and class as a changelog finding is absorbed into it; the docs finding's delta, citation and files go to the result's `absorbed` list for the detail block, and the stored entry keeps the changelog finding's files and citation.
+5. **Hashes.** `finding_id` and `source_content_hash` per state-schema's normative snippets. A finding with no usable `source_excerpt` gets the sentinel hash and is never treated as "source changed".
+6. **Lookup in the decision log as it stood before this run**, first hit wins:
+   - the exact `finding_id`;
+   - else a stored entry with the same canonical `source_url` whose `affected_files` intersect the live finding's; a stored entry with no files matches on the URL alone when the classes are equal (`matched_by_source_url`). With several candidates: most shared files, then same class, then log order, and the choice is written to `warnings`;
+   - else, for a `bx:pain/<id>` finding, a stored entry with that same capability under any URL (`matched_by_pain_id`). Preferred: an `open` or `deferred` entry, then the newest date. The stored id, URL and hash are kept, the hashes are not compared (a different release is not "the source changed"), and the live URL is appended to the stored `citation`.
 
-Then apply the branch for the stored decision:
+   An entry appended earlier in the same run is never a `source_url` or pain-id target. Two live findings that reach the same stored entry surface once (`same_entry_repeats`).
+7. **Relevance.** A finding that matched nothing and whose capability is neither in the pinned inventory nor `bx:pain/<an active registry id>` is dropped (`relevance_dropped`, listed in `relevance_dropped`). A matched finding is relevant by its match.
+8. **Branch on the stored decision:**
 
-- **`applied` + source_content_hash UNCHANGED (or the stored hash is the sentinel — see state-schema's sentinel rule):** suppress from the report; count in footer as "N applied (unchanged, suppressed)". An applied fix is done; the lane re-emitted it only because docs pages are re-read every run. Still refresh the stored entry from the live finding where it is incomplete: a sentinel hash becomes the live hash, a null `source_excerpt` becomes the live excerpt, and a legacy 9-key entry gains the four 2.11.0 fields (state-schema Rule 6). `decision`, `date` and `note` do not change.
-- **`applied` + source_content_hash CHANGED:** the upstream guidance moved after bx adopted it. Surface with `[re-raised — source changed since application]` badge. Update the stored entry: `decision → open`, `source_content_hash → new hash`, `date → today`, `note → "was applied: " + previous note`, `title` → the live finding's one-line `upstream_delta`, and refresh the four edit fields from the live finding (per state-schema Rule 6). `class` is not changed.
-- **`rejected` + source_content_hash UNCHANGED:** suppress from the report; count in footer as "N rejected (unchanged, suppressed)".
-- **`rejected` + source_content_hash CHANGED:** surface with `[re-raised — source changed since rejection]` badge. Update the stored entry: `decision → open`, `source_content_hash → new hash`, `date → today` (per state-schema Rule 3).
-- **`deferred`:** if re-emitted by a lane this run → surface in Section 2 (ranked, live) with `[deferred <original date>]` badge; if not re-emitted this run → carry forward in Section 4 (per state-schema Rule 5). If the live `source_content_hash` differs from stored, update stored hash and note "source changed since deferral" alongside the badge. Do NOT update the `date` field.
-- **`open` or no existing entry:** surface normally.
+   | Stored | Source hash | Result |
+   |---|---|---|
+   | `applied` | unchanged, or either hash is the sentinel | suppressed (`applied_suppressed`); a sentinel hash becomes the live hash (`applied_sentinel_refreshed`), a null excerpt and a legacy 9-key entry are filled from the live finding; `decision`, `date`, `note` untouched |
+   | `applied` | changed | surfaced, `[re-raised — source changed since application]` (`applied_reraised`); `decision → open`, new hash, `date → today`, `note → "was applied: " + old note`, `title` and the four edit fields from the live finding; `class` kept |
+   | `rejected` | unchanged or sentinel | suppressed (`rejected_suppressed`) |
+   | `rejected` | changed | surfaced, `[re-raised — source changed since rejection]` (`rejected_reraised`); `decision → open`, new hash, `date → today` |
+   | `deferred` | any | surfaced, `[deferred <stored date>]`; a changed hash is stored and reported as `source_changed`; `date` is never touched |
+   | `open` | any | surfaced as it is; null edit fields are filled, a stored edit is kept and the live one is in `live_proposed_edit` |
+   | none | — | a new `open` entry: `title` is `upstream_delta` on one line, 120 chars at most |
 
-### 3.5 — Cross-lane dedup
+9. **Carried forward.** Every stored `open` or `deferred` entry no lane re-emitted is listed in `carried_forward` with `edit: stored | legacy`.
+10. **Watermark.** Step 6's rules, applied to the lane statuses and the probe file.
 
-Cross-lane corroboration matches on `affected_capability`: when the changelog and docs lanes emit findings for the same capability describing the same upstream change, keep the higher-authority lane's finding (changelog > docs) and append the other lane's citation to the detail block. `finding_id` dedup applies only within a lane (already handled lane-side) — `finding_id` can never collide across lanes because the URL spaces are disjoint. The community lane emits no findings since 2.12.0 (its output is `allowlist_candidates`, collected at 3.1); should a `tier: community` finding ever arrive, it is advisory regardless of class and is never merged into a Tier-1 finding.
+### 3.4 — What is still yours to judge
+
+- **A capability finding and a stored pain-id entry about the same concern** are not joined by the script, even when their files coincide. If you see one, say so in the footer; do not edit state to join them.
+- **A cross-lane merge is mechanical** (same capability, same class). Read each surfaced finding's `absorbed` list: when the absorbed delta describes a different upstream change from the kept one, say so in that finding's detail block so the second claim is not hidden.
+- **`warnings`, `malformed_findings` and `relevance_dropped`** are rendered in the report footer whenever they are non-empty. They are how a lane's mistake stays visible.
 
 ---
 
@@ -161,7 +194,9 @@ Cross-lane corroboration matches on `affected_capability`: when the changelog an
 
 Read `bx/skills/evolve/references/report-template.md` and render exactly as specified there. Do not improvise the report structure; report-template.md owns every section, the headline format, the empty-state rows, and the footer shape.
 
-**New actionable findings → decision log.** Before rendering the report, write new and re-raised findings to `docs/upstream/state.json`. A new entry's `title` is the lane finding's `upstream_delta` reduced to one line of at most 120 characters (lanes do not emit a separate title); the four edit fields come from the finding verbatim. "Open entries written this run" in the footer counts new `open` entries plus every entry that transitioned to `open` this run (re-raised rejected or applied). **Checkpoint 1** — write state per `bx/skills/evolve/references/state-schema.md`'s Update Mechanics (it owns the contents and procedure), and write the updated pain registry to `docs/upstream/pain-points.json` in the same turn (its shape and key order are in the schema's **Pain registry** section). Run `python -I bx/skills/evolve/tests/check-state.py .` afterwards; a non-zero exit is reported as a validation failure.
+**Render from the Step 3 result, not from memory of the lanes.** `docs/upstream/.run/result.json` carries everything Sections 0, 2 and 4 and the footer need: `headline` (the three class counts), `surfaced` (ranked per class, with `badge`, `source_changed`, `absorbed`), `carried_forward`, `filters` (the six "Decision-log filters" lines map to `rejected_suppressed`, `rejected_reraised`, `applied_suppressed` with `applied_sentinel_refreshed`, `applied_reraised`, `matched_by_source_url`, `same_source_collapses`; add a line for `matched_by_pain_id`, `cross_lane_merges`, `relevance_dropped` or `same_entry_repeats` when it is above 0), `watermark.before` / `watermark.after`, `open_entries_written`, `allowlist_candidates`, `lanes` and `unavailable_detail`. Lane-side numbers the script does not see (releases scanned, pages fetched, `discarded_findings`, `releases_digest`, `scan_note`) still come from the lane footers.
+
+**The decision log is already written.** Step 3's script wrote the new and re-raised entries and the watermark before this step, so report and state agree (Checkpoints 1 and 3). Do not write `docs/upstream/state.json` here.
 
 **Section 3** renders the community lane's discovery result — its `allowlist_candidates`, with reasons — not findings. Nothing from that lane is written to the decision log; a candidate that is accepted in `--fix` becomes an allowlist row, and the docs lane evaluates the page next run. (A `tier: community` finding, should one ever arrive, is likewise never written.)
 
@@ -173,7 +208,9 @@ Read `bx/skills/evolve/references/report-template.md` and render exactly as spec
 
 Read `bx/skills/evolve/references/fix-mode-evolve.md` and run the gate flow exactly as specified there. fix-mode-evolve.md owns: eligibility rules, the pre-pass summary format, the per-finding display format, verdicts (y/n/skip/abort), Edit-tool edge cases, and the post-pass summary.
 
-**Checkpoint 2** — write state per `bx/skills/evolve/references/state-schema.md`'s Update Mechanics (it owns the contents and procedure).
+**Read `docs/upstream/state.json` again before the pass:** Step 3's script rewrote it, and the Step 0 copy in your context is stale. The gate works from that fresh copy.
+
+**Checkpoint 2** — write state per `bx/skills/evolve/references/state-schema.md`'s Update Mechanics (it owns the contents and procedure). This is the only state write the orchestrator makes by hand.
 
 ### Default (no `--fix`):
 
@@ -181,13 +218,13 @@ End with one closing line:
 
 > Run `/bx:evolve --fix` to act on up to N fix-eligible findings (M open in total, K legacy display-only, D deferred). The pass re-greps each carried-forward one first and reports any it closes as already done or sets aside.
 
-Where N = `open` entries (this run's and carried-forward) with a stored `proposed_edit` and non-empty `affected_files`; M = all `open` entries; K = `open` entries without a stored edit (pre-2.11.0 legacy); D = `deferred` entries. N is an upper bound computed from stored fields alone; the `--fix` pre-pass (`fix-mode-evolve.md`) may auto-close stale entries or set aside prose-only edits, and says so. The line never claims `--fix` can reach an entry it cannot — legacy and deferred entries are named, not folded into N.
+N, M, K and D are the result's `fix_counts`: `eligible`, `open`, `legacy`, `deferred`. N = `open` entries (this run's and carried-forward) with a stored `proposed_edit` and non-empty `affected_files`; M = all `open` entries; K = `open` entries without a stored edit (pre-2.11.0 legacy); D = `deferred` entries. N is an upper bound computed from stored fields alone; the `--fix` pre-pass (`fix-mode-evolve.md`) may auto-close stale entries or set aside prose-only edits, and says so. The line never claims `--fix` can reach an entry it cannot — legacy and deferred entries are named, not folded into N.
 
 ---
 
 ## Step 6 — Watermark Advance
 
-At the end of EVERY run (default or `--fix`), advance the watermark per state-schema Rule 4:
+The watermark advances in EVERY run (default or `--fix`), per state-schema Rule 4. Since bx 2.22.0 Step 3's script applies the rules below and writes the result with the decision log, so there is nothing to do here by hand; the rules stay listed because the report renders their outcome and the script is reviewed against them. The lane statuses are final once the lanes return, which is why the advance can be written before the `--fix` pass: every undecided finding is already stored as `open`, so an aborted pass loses nothing.
 
 - `last_changelog_version` ← changelog lane's `newest_version_seen` (only if changelog `lane_status` is `ok` or `degraded`).
 - `changelog_gap` ← set to `{"after": <gap_after>, "before": <gap_before>, "recorded": <today>}` when the lane reports `gap_after` non-null (a fresh gap, or a recorded one that is still open — `recorded` keeps the original date in that case); set to `null` when the lane reports `gap_closed: true`; otherwise unchanged — in particular an `unavailable` or `skipped` changelog lane leaves a recorded gap exactly as it was, and the report keeps showing it. These values, like the watermark fields, are known once the lanes return (Step 3), so Step 4's report renders the values Step 6 will write. The watermark still advances past a gap — that is deliberate: the gap object, not a frozen watermark, is what keeps the unscanned range visible (a frozen watermark would re-scan the same 50 releases forever after a yanked tag). Section 1 renders the gap on every run until it is `null`.
@@ -197,7 +234,7 @@ At the end of EVERY run (default or `--fix`), advance the watermark per state-sc
 - `docs_pages` ← for each page the probe reported: `unchanged` → keep the stored entry; fetched by the lane this run and not in its `pages_failed` → `{"hash": <probe hash>, "scanned": <today>}`; in `pages_failed`, or not probed → keep the stored entry (absent stays absent), so the page is scanned again next run. When the docs lane was `current`, every probed page is `unchanged` and the map is unchanged too.
 - `inventory_hash` ← the probe's `inventory_hash` when the docs lane is `ok` or `current`; otherwise unchanged. A `degraded` run keeps the old value on purpose: the pages that failed were never compared against the new inventory, and a stale inventory hash makes the next run re-read every page, which is the safe over-scan.
 
-**Checkpoint 3** — write state per `bx/skills/evolve/references/state-schema.md`'s Update Mechanics (it owns the contents and procedure).
+**Checkpoint 3** is part of Step 3's write. A run whose script exited 3 advanced nothing: say so in the report and leave the watermark alone.
 
 ---
 

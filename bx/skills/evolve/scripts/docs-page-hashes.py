@@ -13,8 +13,9 @@ Usage (from the repo root):
         --state docs/upstream/state.json \
         --allowlist bx/skills/evolve/references/scan-docs.md \
         [--inventory-file bx/skills/evolve/capabilities.json | <text, one per line> | -] [--full]
+        [--out docs/upstream/.run/probe.json]
 
-Prints one JSON object:
+Prints one JSON object (and, with --out, saves the same text for consolidate.py):
     inventory_hash        sha1 of the sorted, de-duplicated capability inventory ("" when no file given)
     inventory_changed     true when it differs from watermark.inventory_hash (null counts as changed)
     pages                 [{url, status: new|changed|unchanged|probe_failed, hash, size, error}]
@@ -29,6 +30,7 @@ a guess is not a reason to skip.
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -87,6 +89,7 @@ def main() -> int:
     ap.add_argument("--inventory-file")
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--out")
     args = ap.parse_args()
 
     with open(args.allowlist, encoding="utf-8") as fh:
@@ -140,7 +143,7 @@ def main() -> int:
     for p in pages:
         counts[p["status"]] = counts.get(p["status"], 0) + 1
 
-    print(json.dumps({
+    text = json.dumps({
         "inventory_hash": inventory_hash,
         "stored_inventory_hash": stored_inventory,
         "inventory_changed": inventory_changed,
@@ -149,7 +152,12 @@ def main() -> int:
         "pages_to_scan": to_scan,
         "counts": counts,
         "total": len(pages),
-    }, indent=2))
+    }, indent=2)
+    if args.out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        with open(args.out, "w", encoding="utf-8", newline="") as fh:
+            fh.write(text + "\n")
+    print(text)
     return 0
 
 
