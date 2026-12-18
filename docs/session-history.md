@@ -304,3 +304,22 @@
 - Read horowell's `--full` session history for size-budget defects instead of running a first run there
 - Re-auth GSC and run `/bx:seo` end to end on burakarik.com (2.15.3 through 2.20.0)
 - Decide whether `reports/` and `research_notes/` are committed or ignored; remove the merged `feat/bx-parallel` worktree and branch
+
+### Session 72 - 2026-12-17
+**What happened:**
+- `/bx:resume` flagged 20 unsaved commits; a first save recorded S71's bx 2.20.0 and 2.21.0 (`f16e184`). A `/bx:save --full` on horowell was planned and stopped before any write (open horowell session with an unsaved commit; CLAUDE.md there 19.4k / 12k, all standing rules).
+- bx 2.21.1 (`a675eca`): `docs-page-hashes.py` gains `strip_preamble` (leading frontmatter plus the blockquote after it); 8 tests; verified on the 25 allowlisted pages.
+- bx 2.22.0 (`5e4f978`): `scripts/consolidate.py` implements Step 3 and Step 6 of `/bx:evolve` with validation through `check-state.py` and an atomic replace; SKILL.md Step 3, 4, 5 and 6 and `state-schema.md` Update mechanics rewritten around it; 35 tests; `docs-page-hashes.py --out`; `docs/upstream/.run/` git-ignored.
+- Rules decided where the prose was silent are listed in CHANGELOG 2.22.0 (source_url tie-break, pain-id preference, no matching against entries appended in the same run, mechanical cross-lane merge, watermark never backwards).
+- Not verified: a real `/bx:evolve` run on 2.22.0; SKILL.md grew from 29.2k to 30.2k.
+
+**Files created/modified:**
+- `bx/skills/evolve/scripts/consolidate.py`, `bx/skills/evolve/tests/test_consolidate.py`, `bx/skills/evolve/tests/test_docs_page_hashes.py` - new
+- `bx/skills/evolve/scripts/docs-page-hashes.py` - preamble strip, `--out`
+- `bx/skills/evolve/SKILL.md`, `bx/skills/evolve/references/state-schema.md` - script-based Step 3 and checkpoints
+- `.gitignore`, `CHANGELOG.md`, `bx/.claude-plugin/plugin.json` - 2.21.1, 2.22.0
+
+**Next session should:**
+- Update the installed plugin and run `/bx:evolve` for real on 2.22.0
+- Trim the evolve SKILL.md and pre-filter the changelog lane
+- Decide on `reports/` and `research_notes/` (untracked) and the merged `feat/bx-parallel` worktree

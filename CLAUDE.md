@@ -1,7 +1,7 @@
 <!-- bx-doc-schema: 2 -->
 # CLAUDE.md
 
-Last Updated: 2026-12-17 (Session 71) — records bx 2.20.0 and 2.21.0, shipped 2026-11-20 and unsaved until this save
+Last Updated: 2026-12-17 (Session 72) — bx 2.21.1 and 2.22.0: `/bx:evolve` probe fix and Step 3 consolidation as a script; no real run yet
 
 ## Project Overview
 
@@ -30,6 +30,7 @@ Last Updated: 2026-12-17 (Session 71) — records bx 2.20.0 and 2.21.0, shipped 
 | Budget everything loaded at session start, not CLAUDE.md alone; a rule keeps its reason unless the user chooses otherwise (S70, 2026-11-20) | Anthropic's guidance is in lines and a 2026 study found no adherence effect from file size, while horowell's MEMORY.md and hook block outweighed its CLAUDE.md. CLAUDE.md is 12k / 10k, the total is reported against 25k, the hook is capped at 3k. (v2.19.0) |
 | In parallel mode `main` moves only under the land lock, fast-forward only, and the version bump and CHANGELOG entry are written under that lock (S71, 2026-11-20) | Sessions sharing one folder committed each other's half-done edits and took the same session number; every session bumps the same `version` line, so a bump made outside the lock conflicts with the first peer that lands. (v2.21.0) |
 | `/bx:seo` judges AI-crawler access by what is served, and scores GEO only on signals that survived replication (S71, 2026-11-20) | Vendors require the allow at the CDN/WAF layer as well as robots.txt, and no major non-Google AI crawler runs JavaScript; controlled GEO replications mostly failed, so llms.txt and schema are never scored for citation lift. (v2.20.0) |
+| `/bx:evolve` consolidation and the watermark advance are a script that validates before it writes; the orchestrator only saves lane output verbatim and reads the result (S72, 2026-12-17) | Step 3 was a dedup, two hashes, a three-level lookup and six branches carried out by hand, and S61 already needed a hand-join. A state that fails `check-state.py` is never written. (v2.22.0) |
 
 > Full decision log: [docs/key-decisions.md](docs/key-decisions.md)
 
@@ -41,7 +42,7 @@ Last Updated: 2026-12-17 (Session 71) — records bx 2.20.0 and 2.21.0, shipped 
 
 **`/bx:arch` v2 shipped without meeting its own acceptance bar (S58).** Six blind-rehearsal waves ran against the rewritten surfaces; the S56 ≤2 ambiguity bar was not reached (Step 5 15→12→11, report template 24→18→12, scan+rubrics 12→12) and v2.3.0 shipped on the severity curve instead. The residual is formatting conventions and named judgment calls, recorded in the spec's acceptance section rather than waived. **The end-to-end dogfood has since run** (v2.4.0) and found four further defects the rehearsals could not reach.
 
-**bx 2.12.x: four real `/bx:evolve` runs found three defects (fixed in 2.12.1) and left four paths text-only (S62, 2026-10-21).** Still text-only: the lane-contract changelog path, `--check` drift and `--fix` regeneration, `allowlist_candidates` carry-over, and the probe's full re-read on inventory change → [docs/known-issues.md](docs/known-issues.md)
+**bx 2.12.x: four real `/bx:evolve` runs found three defects (fixed in 2.12.1) and left four paths text-only (S62, 2026-10-21).** Still text-only: the lane-contract changelog path, `--check` drift and `--fix` regeneration, `allowlist_candidates` carry-over, and the probe's full re-read on inventory change. **2.22.0 (S72, 2026-12-17):** Step 3 and the watermark advance are `consolidate.py`, tested on fixtures and the live state only; no `/bx:evolve` run has happened on it, so lane agents have never written `lanes.json` → [docs/known-issues.md](docs/known-issues.md)
 
 **`/bx:clean` has run on two real repos (S64, 2026-10-23).** Two report-only runs on real code: maxitech-concierge (Python) found 6 defects, fixed in 2.13.1, and horowell (Next.js 16, 1,780 files) found 10, fixed in 2.13.2. The horowell set: `export_only` split from `unused_export`; measured extents; tsc pinned with `--incremental false`; code-only references; a pinned local-use `git grep` command; and the exclusion rule in `scan-exclusions.md` changed so exclusion removes candidates, not evidence. Prose rules did not converge across reruns, so two rules became orchestrator logic or exact commands. My own first command version produced about 48 false `safe` types and was caught by a spot-check. Still never executed: the directory-scope rule, `--dry-run`, `--fix`, and the styles-tests and deps-config scanners after the 2.13.2 edits. Scanners still put notes into findings blocks (cosmetic). Two leftovers from a late rerun: test-only line extents are sometimes wrong (`18-19` for a function whose 14-line doc comment was claimed included; one `lines: unknown` on a Drizzle table), which `--dry-run` would show; and very long De-export output overflows despite the 50-line cap (list cut off, total estimated).
 
