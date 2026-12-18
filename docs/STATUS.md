@@ -2,24 +2,24 @@
 
 > Session state for `/bx:resume`. Instructions live in [CLAUDE.md](../CLAUDE.md).
 
-Last Updated: 2026-11-20 (Session 70)
+Last Updated: 2026-12-17 (Session 71) — records bx 2.20.0 and 2.21.0, shipped 2026-11-20 and unsaved until this save
 
 ## Current Status
 
 | Area | Status |
 |------|--------|
-| Skills (11) | Complete — `/bx:clean` content-reviewed and extended with seven categories S63 (bx 2.13.0; 60/60 on fixtures) and run for real S64 on maxitech-concierge (Python; 6 defects → 2.13.1) and horowell (Next.js; 10 defects → 2.13.2); `/bx:save --full` run three times on the reordered sweep (S62 ×2, S63); `/bx:evolve` 2.12.x run four times S62; `/bx:tests` run for real S65 on horowell + maxitech-concierge (29 defects; 2.13.3 safety, 2.14.0 scripts + reduction lane + suite-verified `--fix`), and its first acted-on output fixed S66 (2.14.1, 2.15.0); only `/bx:health` never run |
+| Skills (12) | Complete — `/bx:parallel` added S71 (bx 2.21.0); `/bx:clean` content-reviewed and extended with seven categories S63 (bx 2.13.0; 60/60 on fixtures) and run for real S64 on maxitech-concierge (Python; 6 defects → 2.13.1) and horowell (Next.js; 10 defects → 2.13.2); `/bx:save --full` run three times on the reordered sweep (S62 ×2, S63); `/bx:evolve` 2.12.x run four times S62; `/bx:tests` run for real S65 on horowell + maxitech-concierge (29 defects; 2.13.3 safety, 2.14.0 scripts + reduction lane + suite-verified `--fix`), and its first acted-on output fixed S66 (2.14.1, 2.15.0); only `/bx:health` never run |
 | Subagents (20) | Complete — `arch-robustness` added S58 |
-| Plugin packaging (`bx`) | **v2.19.0** pushed and installed S70 (2.18.0 `/bx:save` size budget + `/bx:resume` section reads; 2.19.0 refined budgets + hook cap). Refresh is `/plugin marketplace update burak-tools` + shell `claude plugin update bx` + `/reload-plugins`. Version-bump guard: `scripts/check-plugin-version-bump.sh`, `.githooks/pre-push` (enabled on this clone), CI workflow. Symlink retirement still pending |
+| Plugin packaging (`bx`) | **v2.21.0** pushed and installed (S71: 2.20.0 `/bx:seo` crawler-delivery probe, 2.21.0 `/bx:parallel`; S70: 2.18.0 `/bx:save` size budget + `/bx:resume` section reads; 2.19.0 refined budgets + hook cap). Refresh is `/plugin marketplace update burak-tools` + shell `claude plugin update bx` + `/reload-plugins`. Version-bump guard: `scripts/check-plugin-version-bump.sh`, `.githooks/pre-push` (enabled on this clone), CI workflow. Symlink retirement still pending |
 | Doc schema v2 | Complete — shipped S56; this repo migrated |
 | Startup scripts | Complete — S55 live gate passed and fix wave shipped in `7ed079a` (2026-08-17), recorded S61 |
 | Cross-platform setup | Complete |
-| GitHub sync | Complete — main pushed through v2.19.0 (S70, `ce6adcf`) |
+| GitHub sync | Complete — main pushed through v2.21.0 (S71, `eeacdcb`) |
 | Documentation | Complete — schema v2 |
 
 ## Completed
 
-All 11 skills, 20 subagents, cross-platform setup, and documentation system are complete.
+All 12 skills, 20 subagents, cross-platform setup, and documentation system are complete.
 
 See [completed-work.md](completed-work.md) for full checklist.
 
@@ -27,7 +27,11 @@ See [completed-work.md](completed-work.md) for full checklist.
 
 ## In Progress
 
-**`/bx:save` size budget 2.18.0 — shipped and rehearsed (S70).** Part 7 plans an over-budget file from the total down (CLAUDE.md 10k, STATUS.md 15k), with one consent table; `scripts/size-budget.sh` and `scripts/archive-lines.sh` do the measuring and the moves; fixture `fx-size-budget`. Blind rehearsals passed (16.4k / 20.3k → 7.9k / 12.7k, repeat runs no-ops) and this repo's S70 save was the first real run. 2.19.0 refined the numbers from a research pass: CLAUDE.md 12k / 10k, a 25k guide for everything loaded at session start, the hook capped at 3k, rule reasons kept unless chosen. **Owed:** the first run on horowell, and the unrun branches listed in CLAUDE.md's Known Issues.
+**`/bx:parallel` 2.21.0 — shipped (S71).** Several sessions on one repo each get a worktree or branch `s/<ref>`; `main` moves only through a locked, fast-forward-only land; `/bx:save` gains a Parallel Path and `--no-land`. `bx/skills/parallel/` (SKILL.md, `scripts/parallel.sh`, `tests/`); spec `docs/superpowers/specs/2026-11-20-bx-parallel-design.md`. **Owed:** a recorded real run of the Parallel Path and `land` here; the leftover worktree `claude-config-bx-parallel` and branch `feat/bx-parallel` are merged and can go.
+
+**`/bx:seo` 2.20.0 — shipped, full skill unrun (S71).** AI-bot delivery probe, raw-HTML GEO checks, evidence-graded GEO scoring, AI-aware GSC reading with update windows, Bing/IndexNow. Source research is untracked in `reports/` and `research_notes/`. **Owed:** the end-to-end run on burakarik.com (Next Steps 1).
+
+**`/bx:save` size budget 2.18.0 — shipped and rehearsed (S70).** Part 7 plans an over-budget file from the total down (CLAUDE.md 10k, STATUS.md 15k), with one consent table; `scripts/size-budget.sh` and `scripts/archive-lines.sh` do the measuring and the moves; fixture `fx-size-budget`. Blind rehearsals passed (16.4k / 20.3k → 7.9k / 12.7k, repeat runs no-ops) and this repo's S70 save was the first real run. 2.19.0 refined the numbers from a research pass: CLAUDE.md 12k / 10k, a 25k guide for everything loaded at session start, the hook capped at 3k, rule reasons kept unless chosen. Horowell has since run it for real (its S324, S345 cont., S349). **Owed:** read that history for how the skip, choose and optional branches behaved, and the unrun branches listed in CLAUDE.md's Known Issues.
 
 **`/bx:tests` upkeep — 2.13.3, 2.14.0 (S65), 2.14.1 + 2.15.0 (S66) shipped.** S66 fixed the nine problems from horowell S257's use of a `--plan` brief: resumable saved runs + anchors + type-check gate + test-support files (2.14.1); `indirect` status, SQL/private twins, `matcher_variants`, `siblings`, worthwhile headline, `js_extent` generic fix (2.15.0). Spec: `docs/superpowers/specs/2026-10-26-bx-tests-upkeep-design.md` (33 problems, decisions D1–D6, acceptance controls from both repos). 2.13.3: assertion definition in one place, T01a/T01b split, gated suite-verified `--fix`, `coverage_negatives` + `coverage_partial` in the dispatch block, agents reduced to citations. 2.14.0: committed scripts (`test_bodies.py`, `leverage.py`, `references.py`), accuracy fixes, reduction lane (`life_support`, `consolidate`, growth trend), `/bx:clean` ownership split.
 
@@ -45,7 +49,7 @@ See [completed-work.md](completed-work.md) for full checklist.
 
 ## Next Steps
 
-1. **Run `/bx:save --full` on horowell with bx 2.19.0** (installed S70) — the first real over-budget run: check the consent table, the standing-rule moves and backlog rotation (441k), and fix what it finds. Then re-auth GSC (`gcloud auth application-default login --scopes=...webmasters.readonly,...cloud-platform`) and re-run `/bx:seo` on burakarik.com — first end-to-end run of 2.15.3 snapshot retention, the 2.16.0 site-profile intake + CrUX field CWV, and the 2.17.0 page audit, Playwright rendered pass and `sa-trends` (helper commands were run live; the full skill was not). Expect one cannibalized query ("signs of ai in travel photography", two articles 51/49). Optional: `--baseline <date>` to pick the comparison snapshot. The first `/bx:save` on the installed 2.15.1+ confirms the default path never opens `mode-update-full.md`. Then run `/bx:tests` once on horowell with the installed `test-*` agents (never exercised); then `/bx:tests --fix` on a horowell branch for one mechanical JS merge once the other session's edits there are committed — this is the first run of the 2.14.1 type-check baseline and anchor gates.
+1. **Read horowell's `--full` history for size-budget defects** — the first real over-budget runs already happened there (five rules files written, archives rotated); its CLAUDE.md is 19.4k / 12k with only standing rules left, and bx has no per-project budget override. Fix what the history shows. Then re-auth GSC (`gcloud auth application-default login --scopes=...webmasters.readonly,...cloud-platform`) and re-run `/bx:seo` on burakarik.com — first end-to-end run of 2.15.3 snapshot retention, the 2.16.0 site-profile intake + CrUX field CWV, the 2.17.0 page audit, Playwright rendered pass and `sa-trends`, and the 2.20.0 bot probe, raw-HTML GEO checks and update windows (helper commands were run live; the full skill was not). Expect one cannibalized query ("signs of ai in travel photography", two articles 51/49). Optional: `--baseline <date>` to pick the comparison snapshot. The first `/bx:save` on the installed 2.15.1+ confirms the default path never opens `mode-update-full.md`. Then run `/bx:tests` once on horowell with the installed `test-*` agents (never exercised); then `/bx:tests --fix` on a horowell branch for one mechanical JS merge once the other session's edits there are committed — this is the first run of the 2.14.1 type-check baseline and anchor gates.
 2. **`/bx:clean` rerun** to confirm the new "Test-only symbols — see /bx:tests" block (D6) replaces the S240-style test-only dead-code items.
 3. **maxitech-concierge follow-ups (in that repo):** add tests for `SlackService.verify_request` (the only auth on `POST /slack/interactions`, zero tests) and a regression test for `820c2076`; move `build_reply_all_recipients`'s 5 tests to the live `build_reply_recipients` and delete the dead method. 2.14.0 also found three mechanical merges there (C007, C014 in the S65 clone).
 4. **`/bx:evolve` 2.12.x follow-ups** — make `docs-page-hashes.py` strip the site-wide `> ## Documentation Index` header before hashing (S67: that header alone flagged 23/23 pages changed, ~290k tokens); make it delta-aware, persist `allowlist_candidates` into `--fix`, add the `source_url` tie-break to Step 3.4; PATCH bump.
@@ -53,15 +57,15 @@ See [completed-work.md](completed-work.md) for full checklist.
 6. **Doc-schema v2 fixture verification** — the six deferred live `/bx:save` fixture runs plus the post-merge minors batch.
 7. **/simplify follow-up: move Part 7.7 rotation into its own sibling Part** (with S59 D4's Part 7.9); blind rehearsal before shipping. Also from S70: stop `/bx:resume` Step 6 reading two schema files on every resume, let `/bx:resume` show the always-loaded total, and give `save-writer` a cheap way to report file sizes.
 8. **Resume the `/bx:webdesign` kaanarik run past review**; verify finding `dadac845` live.
-9. **`/bx:seo` deferred items:** 2 MB/back-button eval fixtures, Bing/IndexNow, crawler-table refresh, core-update dates, Preferred Sources; site-profile.md effects table and Step 4.5.2 inheritance table not yet updated for 2.17.0.
+9. **`/bx:seo` deferred items:** 2 MB/back-button eval fixtures, crawler-table refresh, Preferred Sources. Bing/IndexNow, update windows and the site-profile tables shipped in 2.20.0.
 10. **Dogfood `/bx:health`**; then the `/bx:clean` untested paths (`--dry-run`, `--fix`, directory scope), the plugin-eval design `69ef485d`, S37 symlink retirement, and S58 concurrency regression tests + the 12 exclusion-list restatements.
 
 ## Session History
 
 > Full history: [session-history.md](session-history.md)
 
-### Last Session (Session 70) - 2026-11-20
-- **bx 2.18.0 (`f7e402f`):** `/bx:save` Part 7 is a file-level size budget: tidy moves, then largest section first, one consent table, skips counted. Every required section has a content-triggered shrinker, including standing rules, Current Status and the `Last Updated:` line (250 chars, composed by `save-writer`).
-- New `scripts/size-budget.sh` and `scripts/archive-lines.sh` (moves by line number, de-duplicated); `docs/next-steps-backlog.md` joins rotation; `/bx:resume` reads STATUS.md by section and prints one size-budget line.
-- Verified by running: blind agents executed Part 7 on fixture `fx-size-budget` (16.4k / 20.3k → 7.9k / 12.7k, nothing lost; repeat runs no-ops). First real run on this repo moved 7 Key Decisions rows.
-- **bx 2.19.0 (`ce6adcf`):** budgets refined against Anthropic's docs and two studies — CLAUDE.md 12k / 10k, everything loaded at session start reported against 25k, hook output capped at 3,000 chars, rule reasons stripped only when chosen, Key Decisions rows over 400 chars shortened before any move, Part 6.3 no longer duplicates rows. Text and scripts tested; the new shrinker rules are unrun.
+### Last Session (Session 71) - 2026-11-20, saved 2026-12-17
+- **bx 2.20.0 (`56537bc`):** `/bx:seo` checks what crawlers are served, not only what the repo declares: AI-bot delivery probe, raw-HTML GEO checks, evidence-graded GEO scoring, AI-aware GSC reading with update windows, Bing/IndexNow. 58 helper tests; the full skill is unrun.
+- **bx 2.21.0 (`eeacdcb`):** new `/bx:parallel` (setup, `join`, `status`, `land`, `off`) and a `/bx:save` Parallel Path with `--no-land`; `main` moves only under a land lock with a 15-minute heartbeat.
+- Both releases were pushed on 2026-11-20 but never saved; this entry was written on 2026-12-17 from the git log and CHANGELOG.
+- 2026-12-17: a `/bx:save --full` on horowell was planned from this repo and stopped before any write, because a horowell session was open with unsaved work. Finding: horowell has already run the size budget for real several times.

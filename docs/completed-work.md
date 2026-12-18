@@ -296,3 +296,5 @@
 - [x] `/bx:resume` reads docs/STATUS.md by section and prints one size-budget line (S70) - `bx/skills/resume/SKILL.md`
 - [x] Size-budget fixture, assertion scripts and blind rehearsals (S70) - `bx/skills/save/tests/`
 - [x] Size budgets refined from research (bx 2.19.0, S70): CLAUDE.md 12k / 10k, always-loaded total, hook cap, optional reason strip, Key Decisions shorten step, Part 6.3 de-duplication - `bx/skills/save/scripts/size-budget.sh`, `bx/scripts/session-start-context.sh`, `bx/skills/save/references/mode-update-full.md`
+- [x] `/bx:seo` verifies what crawlers are served (bx 2.20.0, S71): AI-bot delivery probe, raw-HTML GEO checks, evidence-graded GEO, AI-aware GSC + update windows, Bing/IndexNow - `bx/skills/seo/`, `bx/agents/geo-generative.md`, `bx/agents/seo-technical.md`, `bx/agents/seo-gsc-insights.md`
+- [x] `/bx:parallel` skill and `/bx:save` Parallel Path with `--no-land` (bx 2.21.0, S71) - `bx/skills/parallel/`, `bx/skills/save/references/mode-update.md`

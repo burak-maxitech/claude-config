@@ -286,3 +286,21 @@
 
 **Next session should:**
 - Run `/bx:save --full` on horowell with 2.19.0 (first real over-budget run; MEMORY.md there is 17.4k against the 12k guide)
+
+### Session 71 - 2026-11-20 (saved 2026-12-17)
+**What happened:**
+- bx 2.20.0 (`56537bc`): `/bx:seo` verifies what crawlers are served. New helper subcommands `bot-probe`, `update-windows`, `page-audit --out`, `render-compare`; GEO rubric split into declared and delivered bot access; a "Refused tactics" list; 29 new helper tests (58 total). Source: a research report kept untracked in `reports/` and `research_notes/`.
+- bx 2.21.0 (`f1c4766`..`eeacdcb`, merged from `feat/bx-parallel`): `/bx:parallel` skill with `scripts/parallel.sh` (state, land lock, worktree, catch-up, fast-forward-only landing) and `tests/test-parallel.sh`; `/bx:save` Parallel Path and `--no-land`; version and CHANGELOG are written under the lock.
+- Neither release was saved on the day. This entry was composed on 2026-12-17 from the git log and CHANGELOG, not from the session's conversation; detail is in CHANGELOG.md.
+- 2026-12-17: `/bx:resume` flagged the 20 unsaved commits. A requested `/bx:save --full` on horowell was planned read-only and stopped before any write: a horowell session was open with an unsaved commit. Horowell measured CLAUDE.md 19.4k / 12k (standing rules, links and env names only), STATUS.md 14.4k / 15k, no archive over 100k.
+
+**Files created/modified:**
+- `bx/skills/parallel/` - new skill, script and tests
+- `bx/skills/save/SKILL.md`, `bx/skills/save/references/mode-update.md` - Parallel Path, `--no-land`
+- `bx/skills/seo/` (SKILL.md, references, `gsc-parse-helper.py`, tests), `bx/agents/geo-generative.md`, `bx/agents/seo-technical.md`, `bx/agents/seo-gsc-insights.md` - 2.20.0
+- `CHANGELOG.md`, `README.md`, `workflow.md`, `bx/.claude-plugin/plugin.json` - 2.20.0, 2.21.0
+
+**Next session should:**
+- Read horowell's `--full` session history for size-budget defects instead of running a first run there
+- Re-auth GSC and run `/bx:seo` end to end on burakarik.com (2.15.3 through 2.20.0)
+- Decide whether `reports/` and `research_notes/` are committed or ignored; remove the merged `feat/bx-parallel` worktree and branch
