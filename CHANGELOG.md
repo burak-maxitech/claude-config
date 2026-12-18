@@ -2,6 +2,17 @@
 
 All notable changes to the `bx` plugin, newest first. Versioning follows [semver](https://semver.org). The `version` field in `bx/.claude-plugin/plugin.json` is the plugin's **update cache key**: users receive an update only when it changes, so every change under `bx/` must bump it (automated by `/bx:save`'s commit checkpoint).
 
+## 2.21.1 — 2026-12-17
+
+`/bx:evolve`: the docs-page probe no longer treats the docs site's own preamble as page content.
+
+### Fixed
+- `docs-page-hashes.py` hashed every page with the site-wide text above its title: a YAML `agent:` frontmatter block and the `> ## Documentation Index` notice (562 bytes, identical on all 25 allowlisted pages on 2026-12-17). A reworded notice therefore flagged every page as changed (S67: 23 of 23, about 290k tokens of docs-lane reads). `strip_preamble` drops a leading frontmatter block and the blockquote directly after it before hashing; a blockquote below the page's title is still page content.
+- 8 unit tests: `python -I -m unittest discover -s bx/skills/evolve/tests -p "test_*.py"`.
+
+### Note
+- Stored hashes were made with the old rule, so the first run after this update reads every page once. On 2026-12-17 that run is a full scan anyway: the pinned inventory has drifted (435 pinned, 461 live).
+
 ## 2.21.0 — 2026-11-20
 
 New `/bx:parallel`: several Claude Code sessions on one repo get their own worktree or branch, and `main` moves only through a locked land step. `/bx:save` gains `--no-land` and a parallel path.

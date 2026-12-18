@@ -2,7 +2,8 @@
 """docs-page-hashes.py — probe the /bx:evolve docs-lane allowlist for changed pages.
 
 Read-only: fetches every allowlisted page's markdown rendering (`<url>.md`, which
-code.claude.com serves as text/markdown), hashes the whitespace-normalized text, and
+code.claude.com serves as text/markdown), strips the site-wide preamble (frontmatter and
+the Documentation Index notice), hashes the whitespace-normalized rest, and
 compares each hash with `watermark.docs_pages` in docs/upstream/state.json. It never
 writes state — the orchestrator stores the hashes at Step 6 (SKILL.md), per
 state-schema.md's Update mechanics.
@@ -38,8 +39,32 @@ USER_AGENT = "bx-evolve docs-page-hashes (+https://github.com/burak-maxitech/cla
 ALLOWLIST_ROW = re.compile(r"^\| `(https://[^`]+)` \|", re.M)
 
 
+FRONTMATTER = re.compile(rb"\A---[ \t]*\r?\n.*?\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
+LEADING_QUOTE = re.compile(rb"\A(?:[ \t]*\r?\n)*(?:>[^\n]*(?:\n|\Z))+")
+
+
+def strip_preamble(data: bytes) -> bytes:
+    """Drop what the docs site puts above every page: a leading YAML frontmatter block
+    and the blockquotes directly after it (the `> ## Documentation Index` notice).
+
+    That text is identical on every page and belongs to the site, not the page, so a
+    reworded notice must not read as 23 changed pages (S67). Only the top of the file is
+    touched: a blockquote below the page's first heading or paragraph is page content.
+    An unterminated frontmatter block is left alone.
+    """
+    if data.startswith(b"\xef\xbb\xbf"):
+        data = data[3:]
+    match = FRONTMATTER.match(data)
+    if match:
+        data = data[match.end():]
+    match = LEADING_QUOTE.match(data)
+    if match:
+        data = data[match.end():]
+    return data
+
+
 def normalize(data: bytes) -> bytes:
-    return re.sub(rb"\s+", b" ", data).strip()
+    return re.sub(rb"\s+", b" ", strip_preamble(data)).strip()
 
 
 def fetch_hash(url: str, timeout: float = 30.0):
