@@ -2,7 +2,7 @@
 
 > Session state for `/bx:resume`. Instructions live in [CLAUDE.md](../CLAUDE.md).
 
-Last Updated: 2026-12-17 (Session 72) — bx 2.21.1 and 2.22.0: `/bx:evolve` probe fix and Step 3 consolidation as a script; no real run yet
+Last Updated: 2026-12-17 (Session 72 cont.) — bx 2.21.1 and 2.22.0 for `/bx:evolve`; full sweep brought both state files back under budget
 
 ## Current Status
 
@@ -37,17 +37,7 @@ See [completed-work.md](completed-work.md) for full checklist.
 
 **`/bx:tests` upkeep — 2.13.3, 2.14.0 (S65), 2.14.1 + 2.15.0 (S66) shipped.** S66 fixed the nine problems from horowell S257's use of a `--plan` brief: resumable saved runs + anchors + type-check gate + test-support files (2.14.1); `indirect` status, SQL/private twins, `matcher_variants`, `siblings`, worthwhile headline, `js_extent` generic fix (2.15.0). Spec: `docs/superpowers/specs/2026-10-26-bx-tests-upkeep-design.md` (33 problems, decisions D1–D6, acceptance controls from both repos). 2.13.3: assertion definition in one place, T01a/T01b split, gated suite-verified `--fix`, `coverage_negatives` + `coverage_partial` in the dispatch block, agents reduced to citations. 2.14.0: committed scripts (`test_bodies.py`, `leverage.py`, `references.py`), accuracy fixes, reduction lane (`life_support`, `consolidate`, growth trend), `/bx:clean` ownership split.
 
-**`/bx:evolve` 2.12.x — shipped, run four times, three run-found defects fixed (S62).** 2.12.0 delivered the three 2.11.0 defects and improvements 7–10 (`lane-contract.md`, `scripts/docs-page-hashes.py` + `watermark.docs_pages`/`inventory_hash`, pinned `capabilities.json` via `scripts/build-capabilities.py`, community lane as a discovery feed). Four real runs: delta 22/22 pages (5 findings), `--fix` with all lanes current (3 applied + `env-vars` pinned), delta 5/23 (1 finding), `--fix` all-current (1 applied). Fixed in 2.12.1: registry threshold `min(3, n)`, validator pattern for the pinned vocabulary. **Open:** the probe's delta-aware scan (narrowed by hand once), candidates persisting into `--fix`, a `source_url` tie-break rule, the plugin-eval design `69ef485d` (needs `bx/evals/` + `claude plugin eval init`).
-
-**Doc tiering phase 1 — the two S61 defects fixed in 2.12.0 and run twice (S62).** The `--full` sweep (Parts 2–7) runs before the writer dispatch; the second run exercised the Part 7.3 size-based Key Decisions rollup for real (8 rows moved, CLAUDE.md 12.7k → 9.3k). The open-phase floor is saving-based with a *looks resolved — confirm* heading; lint K20/K23 pin both. Still open: deferred minors (guard checks inequality not increase; guard tests not hermetic against `commit.gpgsign`; lint and fixture tests not in CI; `save-writer`'s unreachable `status: open` path); Phase 2 (`.claude/rules/` tier) is now unblocked — the memory docs confirm `paths:` is the only rule frontmatter field (deferred finding `5b91feb3` carries the edit). Plan: `docs/superpowers/plans/2026-09-28-bx-doc-tiering-phase1.md`.
-
-**Doc schema v2 post-merge verification (S56–57).** The first `/bx:save --full` on schema v2 ran S57: Part 5 found all older sessions already compressed, Parts 6/7 under caps, and rotation did not fire then. It has since fired: `docs/archive/key-decisions-1.md` exists and the live `docs/key-decisions.md` measured 53k on 2026-09-28 (S60). Still owed from the deferred Task 10 skill-steps: live `/bx:save` runs against the fixtures (fx-v2 no-op, fx-partial resume, fx-dirty skip, fx-v1-envvars keep path, fx-v1-sparse scaffold, fx-v1-ineligible decline). Post-merge minors parked in both plans: backlog symptom measurement (7.7's clause is unreachable), checker fence-strip/CR robustness, mode-migrate declines-bullet v1-only phrasing, resume Quick Reference partial row, structure-rules cell wording.
-
-**`/bx:webdesign` kaanarik run paused at `review_pending` (S52).** Resume via `/bx:webdesign` (plugin is current), push through Phase 3 inject+verify. Phase 3e now asks the user before the destructive-git rollback (`dadac845` + `6712a71e` applied S61); verify live there that auto mode accepts the confirmed rollback.
-
-**S37 plugin packaging leftovers.** Retire `~/.claude` symlinks and the launcher-script symlink check. (Install smoke-test closed v2.6.0; the `Skill(bx-*)` → `Skill(bx:*)` sweep is moot — S59 found no `Skill(bx-*)` anywhere in the repo, and the stale local `Skill(bx:docs)` allow entry was renamed to `Skill(bx:save)`.)
-
-**`/bx:arch` review depth v2 shipped and dogfooded (S58).** Eight phases took the skill from a function-level refactor scanner to a six-dimension architecture review: catalog 23 → 54 entries (D design/SOLID, C concurrency, E error safety, X scalability), a fifth scanner `arch-robustness`, a calibrated finding contract (`finding-rubrics.md` — anchored severity, certainty by evidence class, mandatory `evidence` + `why_this_might_be_wrong`), thesis-first report with theme synthesis, and churn × fan-in in the rank score. Spec: `docs/superpowers/specs/2026-08-24-bx-arch-review-depth-design.md`. **Owed:** `/plugin update bx`, then the first end-to-end run — rehearsals prove the instructions are unambiguous, only a real run proves the scanners find anything useful.
+- **6 more items** → [next-steps-backlog.md](next-steps-backlog.md)
 
 ## Next Steps
 
@@ -67,8 +57,8 @@ See [completed-work.md](completed-work.md) for full checklist.
 > Full history: [session-history.md](session-history.md)
 
 ### Last Session (Session 72) - 2026-12-17
-- Recorded the unsaved S71 releases (bx 2.20.0, 2.21.0) in a first save (`f16e184`).
-- A requested `/bx:save --full` on horowell was planned read-only and stopped before any write: a horowell session was open with unsaved work, and horowell has already run the size budget for real several times.
+- Recorded the unsaved S71 releases (`f16e184`). A requested `/bx:save --full` on horowell was planned read-only and stopped before any write: a horowell session was open with unsaved work, and horowell has already run the size budget for real several times.
 - **bx 2.21.1 (`a675eca`):** the `/bx:evolve` docs probe strips the site-wide frontmatter and Documentation Index notice before hashing; checked on all 25 live pages (562 bytes each).
 - **bx 2.22.0 (`5e4f978`):** `consolidate.py` replaces the hand-run Step 3 and Step 6; it reproduces the hand-derived phase-2 fixture and round-trips the live state byte for byte. A test caught two new findings from one release collapsing into one.
 - Not run: a full `/bx:evolve` on 2.22.0. Merged to `main` and pushed; branch `feat/evolve-consolidate` deleted.
+- Full sweep (S72 cont.): 4 oldest Key Decisions rows left CLAUDE.md and 5 long rows were shortened (12.6k → 9.7k); In Progress items 6 to 11 folded into the new `docs/next-steps-backlog.md` (STATUS.md 15.1k → 11.3k); S66 to S68 rolled up.

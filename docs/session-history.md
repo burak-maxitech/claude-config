@@ -185,56 +185,11 @@
 
 ### Session 65 (cont.) - 2026-10-26: `/bx:tests` 2.14.0 — committed scripts (`test_bodies.py`, `leverage.py`, `references.py`, `consolidate.py`, `run.py`), reduction lane, suite-verified `--fix` with the case-count check and per-item snapshots; eight scanner runs passed every acceptance control and found 13 script defects, all fixed; full sweep rolled up S62–S63 and moved 6 Key Decisions rows (commits: 9f7624a, a8dfd29, 7c3f09e)
 
-### Session 66 - 2026-10-28
-**What happened:**
-- Triaged a 9-item report from horowell S257, the first session to act on a `/bx:tests --plan` brief: non-resumable cluster ids, stale line numbers, mock-only false positives, SQL-twin advice that weakens tests, matcher-blind clusters, no sibling merging, `--fix` without type-check, an overstated consolidation headline, life-support false positives on test helpers.
-- Shipped 2.14.1 (items 1, 2, 7, 9; commit bd03bff) and 2.15.0 (items 3, 4, 5, 6, 8), each verified by running on a pre-S257 horowell clone and maxitech-concierge.
-- Run-found defects: `js_extent` cut 14 functions at a multi-line generic return type; the first `indirect` pass counted handlers with string-patched factories (81 → 20 after module-mock facts); label-based sibling matching found nothing, replaced by member shape.
-- Not exercised: the new scanner prose and the `--fix` type-check/anchor gates.
-- Full sweep: rolled up S64; workflow.md `/bx:tests` section rewritten, README headline and architecture.md synced; no rotation.
+### Session 66 - 2026-10-28: `/bx:tests` 2.14.1 + 2.15.0 from horowell S257's nine-item report on a `--plan` brief — resumable saved runs (`run.py --save-to`), anchors, type-check gate, test-support files; `indirect` status, SQL/private twins, `matcher_variants`, siblings, worthwhile headline, `js_extent` generic fix (commits: bd03bff, a011208, ffb2a1f)
 
-**Files created/modified:**
-- `bx/skills/tests/scripts/references.py` — test-support files, indirect status, private twins, js_extent fix
-- `bx/skills/tests/scripts/consolidate.py` — anchors, keys, matcher_variants, siblings, worthwhile totals
-- `bx/skills/tests/scripts/run.py` — `--save-to`
-- `bx/skills/tests/SKILL.md`, `references/{fix-mode-test,plan-mode-test,scan-coverage,scan-economics,report-template}.md`
-- `CHANGELOG.md`, `bx/.claude-plugin/plugin.json` (2.14.1, 2.15.0), spec addendum, workflow.md, README.md, docs/architecture.md
+### Session 67 - 2026-10-28: `/bx:save` 2.15.1 — `mode-update.md` split into a save-path file and `mode-update-full.md`, save anchor on the last `docs/STATUS.md` commit; `/bx:evolve` delta + `--fix` run where a new site-wide header changed all 23 page hashes (~290k tokens), two allowlist candidates accepted and `capabilities.json` regenerated → 2.15.2 (commits: 45bb20d, d604a74)
 
-**Next session should:**
-- Install 2.15.0, run `/bx:tests` on horowell with the installed agents, then `--fix` on a branch for the type-check and anchor gates
-
-### Session 67 - 2026-10-28
-
-**What happened:**
-- Reviewed `/bx:save` for speed and function; shipped two of eight ideas as 2.15.1 (`45bb20d`): split `mode-update.md` (75 KB) into a 28 KB save-path file and a 47 KB `mode-update-full.md`, skip `doc-structure-rules.md` on the default path (~13k tokens less per save); anchor the commit window on the last `docs/STATUS.md` commit (S65 replay: date cutoff took 3 commits, anchor 1). Governance checks repointed per file; all 4 save test scripts pass.
-- Ran `/bx:evolve` (delta) and `--fix`: changelog 2.1.307–2.1.312 and discovery produced nothing; the docs lane re-read all 23 pages because a new site-wide header changed every hash (~290k tokens), found only the on-demand size cap for deferred `5b91feb3`; 4 partially-read pages re-scanned in the `--fix` run.
-- `--fix` accepted 2 allowlist candidates (`model-config`, `plugins/mods/overview`) and the `capabilities.json` regeneration → 2.15.2.
-- This save was the first real run of the 2.15.1 anchor (window = `45bb20d` + uncommitted); the split-file loading is verified only after the plugin cache updates.
-- Remaining `/bx:save` ideas (not done): one probe script for Step 0 measurements + live status rows (ahead/behind, installed version), writer overlapped with Part 8 prep, version bump decided before dispatch, skip re-reading CLAUDE.md.
-
-**Files created/modified:**
-- `bx/skills/save/references/mode-update.md`, `mode-update-full.md` (new), `SKILL.md`, `doc-schema.md`, `doc-structure-rules.md`, `tests/check-known-issues-governance.sh`
-- `bx/skills/evolve/references/scan-docs.md`, `bx/skills/evolve/capabilities.json`, `docs/upstream/state.json`, `docs/upstream/pain-points.json`
-- `CHANGELOG.md`, `bx/.claude-plugin/plugin.json` (2.15.1, 2.15.2), `README.md`
-
-**Next session should:**
-- Install 2.15.2, then the `/bx:tests` horowell run (Next Step 1)
-
-### Session 68 - 2026-11-02
-**What happened:**
-- `/bx:seo` run on burakarik.com halted: GSC ADC refresh token dead (`mint_failed`), and Turn 1's `find snapshots -mtime +30 -delete` had already removed the 2026-10-02 baseline before the auth probe failed.
-- 2.15.3: snapshot retention moved into `snapshot-write` (post-write only; keep newest 5, prune >180 days by filename date); empty snapshot refused; snapshots/clusters scoped to the run's URL manifest; indexed-with-caveat states count as indexed in the regression diff.
-- Auth classification: `token_revoked`, `reauth_required`, `client_invalid`, `network` (retried 3×, no re-login advice), `mint_failed` fallback; `AUTH_DETAIL:` passed through the probe; gcloud fallback skipped where it cannot help.
-- Verified: 16 tests pass, all 16 fail on the old helper; live probe returns `token_revoked` / `HTTP 400 invalid_grant`. Snapshot/diff changes not yet run on a real site.
-
-**Files created/modified:**
-- `bx/skills/seo/references/gsc-parse-helper.py` - classification, retry, retention, manifest, indexed-state fix
-- `bx/skills/seo/SKILL.md`, `references/gsc-cache.md`, `gsc-ingestion.md`, `gsc-setup-readme-template.md` - docs synced
-- `bx/skills/seo/tests/test_auth_and_snapshots.py` - new
-- `bx/.claude-plugin/plugin.json`, `CHANGELOG.md` - 2.15.3
-
-**Next session should:**
-- Push, install 2.15.3, re-auth GSC, re-run `/bx:seo` on burakarik.com.
+### Session 68 - 2026-11-02: `/bx:seo` 2.15.3 after a halted burakarik.com run — snapshot retention moved into `snapshot-write` (newest 5 kept, others pruned after 180 days), auth failures classified (`token_revoked`, `reauth_required`, `client_invalid`, `network`, `mint_failed`), run-scoped snapshots; 16 tests (commit: 27f63a4)
 
 ### Session 69 - 2026-11-06
 **What happened:**
@@ -323,3 +278,16 @@
 - Update the installed plugin and run `/bx:evolve` for real on 2.22.0
 - Trim the evolve SKILL.md and pre-filter the changelog lane
 - Decide on `reports/` and `research_notes/` (untracked) and the merged `feat/bx-parallel` worktree
+
+### Session 72 (cont.) - 2026-12-17
+**What happened:**
+- `/bx:save --full` on this repo after the S72 save put both state files over budget (CLAUDE.md 12.6k / 12k, STATUS.md 15.1k / 15k).
+- Full sweep: moved the 4 oldest Key Decisions rows out of CLAUDE.md (all already in `docs/key-decisions.md`), shortened 5 rows over 400 chars (one, the S68 snapshot-retention row, was missing from the archive and was appended first), folded In Progress items 6 to 11 into a new `docs/next-steps-backlog.md`, rolled up S66 to S68. Result: CLAUDE.md 9.7k, STATUS.md 11.3k. No rotation; README and docs needed no sync.
+- First real run here of the Key Decisions shorten step and the In Progress fold past the cap of 5; both worked as written. One consent prompt, answered Apply all.
+
+**Files created/modified:**
+- `CLAUDE.md`, `docs/STATUS.md`, `docs/session-history.md`, `docs/key-decisions.md` - sweep edits
+- `docs/next-steps-backlog.md` - new, six In Progress items
+
+**Next session should:**
+- Update the installed plugin and run `/bx:evolve` for real on 2.22.0
