@@ -1,104 +1,112 @@
 {
   "watermark": {
-    "last_changelog_version": "2.1.312",
-    "docs_checked_at": "2026-10-28",
-    "community_checked_at": "2026-10-28",
+    "last_changelog_version": "2.1.352",
+    "docs_checked_at": "2026-12-18",
+    "community_checked_at": "2026-12-18",
     "changelog_gap": null,
     "docs_pages": {
       "https://code.claude.com/docs/en/skills": {
-        "hash": "2109b54555acda6656e01ece8bf4b5f2d0cecb93",
-        "scanned": "2026-10-28"
+        "hash": "4b5141fdf334c8d8869ee02aa548accfe79b7b7c",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/plugins": {
-        "hash": "7ec7237cb2be5c105b00567f424491a6d967ec6b",
-        "scanned": "2026-10-28"
+        "hash": "a3a0a7fefd2315941695f8975b0615152f1c9305",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/plugins-reference": {
-        "hash": "090549a90c93b940fc74547efa8da1b5c498dca6",
-        "scanned": "2026-10-28"
+        "hash": "cc5e1e55b308b490d9e26b005f6e367b92176934",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/plugins/loading": {
-        "hash": "6fdff75e9c2cb7af9ff3ce6167e98ba9841894d8",
-        "scanned": "2026-10-28"
+        "hash": "761b3b5b90c27db9c968ab07ce6070e3c15afac0",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/plugins/cli-reference": {
-        "hash": "b9fbcf90cc5d8c5f36127e1a542899ab8d6e4529",
-        "scanned": "2026-10-28"
+        "hash": "efd228f9aa6b3f04db33506c5e1ce44292aade48",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/plugin-evals": {
-        "hash": "3624cb7b99d6495f5bc03a90bf84483c6dcf7835",
-        "scanned": "2026-10-28"
+        "hash": "a8f5afaab103d1c9f17f6f206f377f8deb5127a9",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/hooks": {
-        "hash": "645ed6db3dcec182d7638706bf510c00c0663069",
-        "scanned": "2026-10-28"
+        "hash": "71a1740ea9aa6b5c73932d759793b60540a8ef94",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/settings": {
-        "hash": "e38f49f18875c1e2e7c75c22c48cf48807d2e8f9",
-        "scanned": "2026-10-28"
+        "hash": "3c8b81d34c15863674c0700d57dc7a08aee2d182",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/permissions": {
-        "hash": "932d2689e519b969b5fdd93712e1b1bbd8287566",
-        "scanned": "2026-10-28"
+        "hash": "9a57b7e8dc0940af65fd7759ec77f247bd255d35",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/sub-agents": {
-        "hash": "2125439efb29f5ca0eb9b2ac02e2fd04c2142e63",
-        "scanned": "2026-10-28"
+        "hash": "e13c59e69d104e1d538bd87468ea6e0176780227",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/memory": {
-        "hash": "b00cd8d5690cadcfdebbcd87da2b6c2a202d6dde",
-        "scanned": "2026-10-28"
+        "hash": "34e271cf42acc9deabf27867d9fbeb96a284a895",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/commands": {
-        "hash": "524989fcc1c5bff390ea36eff7e8d900ef07c0a6",
-        "scanned": "2026-10-28"
+        "hash": "6623068440306f39eb589e3250899ec5e2c41eff",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/checkpointing": {
-        "hash": "ad740ad88f109ad7b5f71d03f08970ed1d3bdcf7",
-        "scanned": "2026-10-28"
+        "hash": "303eac206cda5617bcddae5b015d6467b989712a",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/code-review": {
-        "hash": "d970924392e23d954d43c773f833f72474fda545",
-        "scanned": "2026-10-28"
+        "hash": "90b118eab33f46fa32d178e3543fda742338b56c",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/auto-mode-config": {
-        "hash": "b7d75ec13d35ebcee80213c13c512606ea6f4d97",
-        "scanned": "2026-10-28"
+        "hash": "87ece2e86639e30e30b2555898321feb57490e51",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/code-review-local": {
-        "hash": "e09f0f023228a1b5594d000a346a43763056466a",
-        "scanned": "2026-10-28"
+        "hash": "f883c75c9d6a33a0113691edca2bc65bb06c625d",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/ultrareview": {
-        "hash": "719a3554e1c3c6c70a4ed7077d24f35f1a86b740",
-        "scanned": "2026-10-28"
+        "hash": "a2774e9e2cb8277a3e43d652f0af124fcf8e6d9d",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/plugins/manifest-reference": {
-        "hash": "090549a90c93b940fc74547efa8da1b5c498dca6",
-        "scanned": "2026-10-28"
+        "hash": "cc5e1e55b308b490d9e26b005f6e367b92176934",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/plugins/marketplace-reference": {
-        "hash": "a324a5f42244fd2bc0ec859eeef526e301ab2c82",
-        "scanned": "2026-10-28"
+        "hash": "85720e145489b3d1e05a4ddb6fad9b4e4362899e",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/plugins/components": {
-        "hash": "060f458070f419f9dd1dda289b5bfbe1647d005a",
-        "scanned": "2026-10-28"
+        "hash": "ed5af5a69c99d7a78c89d2f3658dd057fc79ed0b",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/permission-modes": {
-        "hash": "c6d01d5736b0ff07be9606cb468c118afd7d7912",
-        "scanned": "2026-10-28"
+        "hash": "6be247564c313f80e086e431da116718894456f8",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/tools-reference": {
-        "hash": "6ac01e9a26b88a96344a102bef32a7cb67f75d9b",
-        "scanned": "2026-10-28"
+        "hash": "c4b3161cfa5e7d16bc8bedad862181088e21f595",
+        "scanned": "2026-12-18"
       },
       "https://code.claude.com/docs/en/env-vars": {
-        "hash": "1ce151d205b4a510acfdfbaf880359ec0537f76f",
-        "scanned": "2026-10-28"
+        "hash": "a175cea8dc1cf91333430e24c3f3c206932c67df",
+        "scanned": "2026-12-18"
+      },
+      "https://code.claude.com/docs/en/model-config": {
+        "hash": "1a8ae9a35bb6ea7dc8602cffdb22547e5cddce64",
+        "scanned": "2026-12-18"
+      },
+      "https://code.claude.com/docs/en/plugins/mods/overview": {
+        "hash": "e651370c949ec8221634a1607a917eb50590e7ef",
+        "scanned": "2026-12-18"
       }
     },
-    "inventory_hash": "45a4793c2c4bd0eb06c1415815108d52830da512"
+    "inventory_hash": "84014af002452d0bd7c10a50b956fedb955eb44e"
   },
   "decisions": [
     {
@@ -227,17 +235,23 @@
     {
       "finding_id": "9ee52ef30490f4df98bda5571df5f36b11ad87db",
       "decision": "applied",
-      "date": "2026-06-10",
+      "date": "2026-12-18",
       "source_url": "https://code.claude.com/docs/en/sub-agents",
       "affected_capability": "bx:skills/task-dispatch-subagent-type",
-      "source_content_hash": "794f385fb6b77771d7971d90a0d4af5fd90b0b2a",
+      "source_content_hash": "bac259263f9187c8ddfc7f89c73abc1c80fca605",
       "class": "best_practice",
-      "title": "Task tool renamed to Agent (v2.1.63, alias retained) — bx frontmatter and prose still say Task",
-      "note": "Renamed bare `Task` to `Agent` in allowed-tools of 7 SKILL.md files (arch/clean/evolve/save/seo/tests/webdesign — webdesign + save/references/mode-update.md were orchestrator completeness catches beyond the lane's list) and updated tool-name prose in 5 skill bodies + README.md. TaskCreate/TaskList/TaskGet/TaskUpdate (task-tracker tools) deliberately untouched.",
-      "proposed_edit": null,
-      "affected_files": [],
-      "source_excerpt": null,
-      "citation": null
+      "title": "Docs: with nothing configured, a non-web-fetch subagent spawned from the main conversation starts in the background, an…",
+      "note": "Consolidation step of arch, tests, clean, seo and evolve SKILL.md now says to wait until every dispatched subagent has reported, because in interactive sessions they start in the background and arrive as separate notifications. Narrower than the stored edit: no extra line at the dispatch steps, no CLAUDE_CODE_FORK_SUBAGENT mention. Confirmed live in the 2026-12-18 run. Earlier history: was applied: Renamed bare `Task` to `Agent` in allowed-tools of 7 SKILL.md files (2026-10 pass).",
+      "proposed_edit": "Add one line to each multi-agent dispatch step (arch Step 1/Step 3, tests dispatch, clean Step 1, seo Step 6 dispatch, evolve Step 2): 'In interactive sessions subagents start in the background (fork mode, v2.1.302+) and report as notifications: do not begin the post-return synthesis until every dispatched agent has reported.' Optionally note CLAUDE_CODE_FORK_SUBAGENT=0 as the user-side switch that makes Claude wait. Old -> new: 'After all five subagents return.' -> 'After all five subagents have reported (they may arrive as separate background notifications; wait for the last one).' Not confirmed as a live defect: existing bx runs have completed, so treat as a wording/robustness hardening, not a breakage.",
+      "affected_files": [
+        "bx/skills/arch/SKILL.md",
+        "bx/skills/tests/SKILL.md",
+        "bx/skills/clean/SKILL.md",
+        "bx/skills/seo/SKILL.md",
+        "bx/skills/evolve/SKILL.md"
+      ],
+      "source_excerpt": "#### Which subagents run in the background\n\nWith nothing configured, a subagent other than [`web-fetch`](https://code.claude.com/docs/en/tools-reference#web-fetch-subagent) that Claude spawns from your main conversation starts in the background.\n\n* **`claude -p` and the Agent SDK**: Claude can wait, on its own judgment or when you ask.\n* **Interactive terminal session, VS Code, and desktop app sessions on your machine**: to let Claude wait for a subagent, [turn off fork mode](#let-claude-wait-for-a-subagent), which is [on by default](#turn-fork-mode-on-or-off).\n\nFor a skill with `context: fork`, Claude Code follows the rules in [Run skills in a subagent](https://code.claude.com/docs/en/skills.md#run-skills-in-a-subagent) instead, whether or not fork mode is on.",
+      "citation": "https://code.claude.com/docs/en/sub-agents"
     },
     {
       "finding_id": "cc7d1af68a6439c079af3be007fe34799d9b983b",
@@ -282,10 +296,14 @@
       "class": "opportunity",
       "title": "Skills-directory plugins (`<name>@skills-dir`) auto-load with no marketplace/cache — could close the activation gap (docs + v2.1.178)",
       "note": "distribution-model decision (marketplace vs skills-dir); brainstorm when the activation gap next bites",
-      "proposed_edit": null,
-      "affected_files": [],
-      "source_excerpt": null,
-      "citation": null
+      "proposed_edit": "Verify live first (S61 only tested the typed `/plugin update bx` form). If `/plugin` shows 'Update now' for an installed bx whose marketplace clone is current, add it to README 'Updating' and to the fix-mode-evolve.md post-pass step as an in-session alternative, after `/plugin marketplace update burak-tools`. Keep `claude plugin update bx` from a shell as the verified path. If 'Update now' is absent or stale, record that in docs/known-issues.md S54 and close this out. Certainty is low: the release line only mentions the button in passing.",
+      "affected_files": [
+        "README.md",
+        "workflow.md",
+        "bx/skills/evolve/references/fix-mode-evolve.md"
+      ],
+      "source_excerpt": "- Fixed `claude plugin update` and `/plugin` \"Update now\" not installing dependencies added by the new plugin version",
+      "citation": "https://github.com/anthropics/claude-code/releases/tag/v2.1.319"
     },
     {
       "finding_id": "727810cc2e531d2ff015ff08d526384933f30b26",
@@ -1081,6 +1099,58 @@
       ],
       "source_excerpt": "## Task tool availability\n\nThe task-tracking tools, `TaskCreate`, `TaskGet`, `TaskUpdate`, `TaskList`, and `TodoWrite`, are available by default only on Opus 4.7, Sonnet 4.6, Haiku 4.5, and earlier models. Wherever the tools are available, you get the four Task tools, or `TodoWrite` instead when you set [`CLAUDE_CODE_ENABLE_TASKS=0`](/docs/en/env-vars).\n\nOn every other model, Claude Code leaves the tools out unless you opt in. The same applies to a model ID Claude Code doesn't recognize, such as a custom model name served through an [LLM gateway](/docs/en/llm-gateway). On newer models, Claude keeps track of multi-step work without a written checklist, and the tools' definitions and reminders take up context. Without the tools, Claude adds nothing to the [task list](/docs/en/interactive-mode#task-list) while it works.\n\nIf you'd like to use these tools on a model that doesn't have them by default, do one of the following:\n\n* Export [`CLAUDE_CODE_ENABLE_TODO_TOOLS=1`](/docs/en/env-vars) before you start Claude Code, for example `CLAUDE_CODE_ENABLE_TODO_TOOLS=1 claude`. Claude Code then provides the same tools on every model and every provider\n* Name one of the tools in [`--allowedTools`](/docs/en/cli-reference#cli-flags), for example `claude --allowedTools TaskCreate`\n* List the tools in [`--tools`](/docs/en/cli-reference#cli-flags), which restricts the session's built-in tools to the ones it names. Include the tools you want alongside the other built-in tools you use\n* In the Agent SDK, the [`allowedTools` and `tools` options](/docs/en/agent-sdk/todo-tracking#model-availability) work the same way as the two flags\n\nIn [background sessions](/docs/en/agent-view) and in [cloud sessions](/docs/en/claude-code-on-the-web), Claude Code provides the same tools on every model, listed or not.\n\nClaude Code gives a subagent the tools only when your session has them, even when the subagent runs a different model. An in-process [agent team](/docs/en/agent-teams) teammate follows your session the same way, while a teammate in its own [split pane](/docs/en/agent-teams#choose-a-display-mode) runs as a separate Claude Code process, so its own model decides. Without the Task tools, an agent coordinates with its team through messages instead of the [shared task list](/docs/en/agent-teams#assign-and-claim-tasks).\n\nThe default set described here applies in Claude Code v2.1.268 and later.",
       "citation": "https://code.claude.com/docs/en/tools-reference"
+    },
+    {
+      "finding_id": "91c6c696c31b4a18592cadc7a4cf4966266b4a93",
+      "decision": "applied",
+      "date": "2026-12-18",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.328",
+      "affected_capability": "bx:docs/builtin:code-review",
+      "source_content_hash": "d20196966c2c7dd0df164830dd19711b1f698b1f",
+      "class": "best_practice",
+      "title": "2.1.328: built-in /code-review now reports only bugs and CLAUDE.md violations on most models; reuse, simplification and…",
+      "note": "README.md review ladder and workflow.md /bx:review section now say built-in /code-review reports bugs and CLAUDE.md violations only (v2.1.328, most models) and that cleanups are /simplify's job.",
+      "proposed_edit": "README.md review-ladder item 2 (`/code-review [effort]`): 'correctness bugs **+** cleanups at a chosen effort' -> 'correctness bugs and CLAUDE.md violations at a chosen effort (reuse/simplification/efficiency cleanups moved to `/simplify` in v2.1.328)'. workflow.md Review section: 'since v2.1.290 it reports CLAUDE.md-rule and cleanup findings at medium effort on Opus/Sonnet 5.5' -> 'since v2.1.328 it reports only bugs and CLAUDE.md-rule violations; cleanup findings moved to /simplify'. bx/skills/health/references/state-buckets.md already says 'correctness bugs' and needs no edit.",
+      "affected_files": [
+        "README.md",
+        "workflow.md"
+      ],
+      "source_excerpt": "- Changed `/code-review` on most models to report only bugs and CLAUDE.md violations; run `/simplify` for reuse, simplification and efficiency cleanups\n- Changed `/code-review` to mark each finding Important, Pre-existing or Nit on most models, and to end each summary with a suggested fix; a clean review's list now reads \"Code review found no issues.\"",
+      "citation": "https://github.com/anthropics/claude-code/releases/tag/v2.1.328"
+    },
+    {
+      "finding_id": "15009e6871874b9390fbad6d3caaffbc985c0a77",
+      "decision": "applied",
+      "date": "2026-12-18",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
+      "affected_capability": "bx:docs/builtin:loop",
+      "source_content_hash": "adef7a72cc22fc22f08e8e15d5e8b19755acb374",
+      "class": "best_practice",
+      "title": "2.1.330: recurring scheduled tasks and /loop now run up to 30 days (was 7) while the session keeps running. workflow.md…",
+      "note": "workflow.md /loop caveat: recurring jobs run up to 30 days (7 before v2.1.330) while the session stays open; replaced the stale 3-day claim.",
+      "proposed_edit": "workflow.md `/loop` section: 'recurring jobs **auto-expire after 3 days** even if the session lives longer' -> 'recurring jobs run for up to 30 days (7 before v2.1.330) while the session stays open, and Claude says when they end'.",
+      "affected_files": [
+        "workflow.md"
+      ],
+      "source_excerpt": "- Changed recurring scheduled tasks and `/loop` to run up to 30 days instead of 7 while their session keeps running, and say when they end; tasks made before this release still end at 7 days",
+      "citation": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330"
+    },
+    {
+      "finding_id": "ef3aef5004619e2532df593ecca8fafab00b042f",
+      "decision": "applied",
+      "date": "2026-12-18",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.325",
+      "affected_capability": "bx:docs/builtin:loop",
+      "source_content_hash": "81f9949cdafc95ae4bde2e9a8fc7f96d4bb8108a",
+      "class": "best_practice",
+      "title": "2.1.325: scheduled tasks and /loop now ask before running a skill that declares `allowed-tools` or hooks; `Skill(name)`…",
+      "note": "workflow.md /loop caveat paragraph: added that since v2.1.325 /loop and scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(<name>) is in permissions.allow. The plugin-prefixed Skill(bx:...) spelling was left out as unverified.",
+      "proposed_edit": "workflow.md `/loop` section: add that /loop and scheduled tasks ask before running a bx skill (each declares `allowed-tools`) unless `Skill(bx:clean)` or `Skill(bx:review)` is in `permissions.allow`, and point the 'appears to do nothing' troubleshooting at that prompt as well as at `disable-model-invocation`.",
+      "affected_files": [
+        "workflow.md"
+      ],
+      "source_excerpt": "- Changed scheduled tasks and `/loop` to ask before running a skill that declares `allowed-tools` or hooks; add `Skill(name)` to `permissions.allow` to run it unattended",
+      "citation": "https://github.com/anthropics/claude-code/releases/tag/v2.1.325"
     }
   ]
 }

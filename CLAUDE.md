@@ -1,7 +1,7 @@
 <!-- bx-doc-schema: 2 -->
 # CLAUDE.md
 
-Last Updated: 2026-12-17 (Session 72 cont.) — bx 2.21.1 and 2.22.0 for `/bx:evolve`; full sweep brought both state files back under budget
+Last Updated: 2026-12-17 (Session 73) — first real `/bx:evolve` run on 2.22.0 and its `--fix` pass; bx 2.22.1
 
 ## Project Overview
 
@@ -38,7 +38,7 @@ Last Updated: 2026-12-17 (Session 72 cont.) — bx 2.21.1 and 2.22.0 for `/bx:ev
 
 **`/bx:arch` v2 shipped without meeting its own acceptance bar (S58).** Six blind-rehearsal waves ran against the rewritten surfaces; the S56 ≤2 ambiguity bar was not reached (Step 5 15→12→11, report template 24→18→12, scan+rubrics 12→12) and v2.3.0 shipped on the severity curve instead. The residual is formatting conventions and named judgment calls, recorded in the spec's acceptance section rather than waived. **The end-to-end dogfood has since run** (v2.4.0) and found four further defects the rehearsals could not reach.
 
-**bx 2.12.x: four real `/bx:evolve` runs found three defects (fixed in 2.12.1) and left four paths text-only (S62, 2026-10-21).** Still text-only: the lane-contract changelog path, `--check` drift and `--fix` regeneration, `allowlist_candidates` carry-over, and the probe's full re-read on inventory change. **2.22.0 (S72, 2026-12-17):** Step 3 and the watermark advance are `consolidate.py`, tested on fixtures and the live state only; no `/bx:evolve` run has happened on it, so lane agents have never written `lanes.json` → [docs/known-issues.md](docs/known-issues.md)
+**bx 2.12.x: four real `/bx:evolve` runs found three defects (fixed in 2.12.1) and left four paths text-only (S62, 2026-10-21).** Still text-only: the lane-contract changelog path, `--check` drift and `--fix` regeneration, `allowlist_candidates` carry-over, and the probe's full re-read on inventory change. **2.22.0 (S72, 2026-12-17):** Step 3 and the watermark advance are `consolidate.py`, ran for real S73 (delta run + `--fix`): exit 0, state valid. Two matches joined unrelated concerns (a `source_url` match re-raised applied `9ee52ef3`; a pain-id match put a new delta under deferred `0ed1e605`), and `--fix` had to be handed the prior run's allowlist candidates by hand → [docs/known-issues.md](docs/known-issues.md)
 
 **`/bx:clean` has run on two real repos (S64, 2026-10-23).** Two report-only runs on real code: maxitech-concierge (Python) found 6 defects, fixed in 2.13.1, and horowell (Next.js 16, 1,780 files) found 10, fixed in 2.13.2. The horowell set: `export_only` split from `unused_export`; measured extents; tsc pinned with `--incremental false`; code-only references; a pinned local-use `git grep` command; and the exclusion rule in `scan-exclusions.md` changed so exclusion removes candidates, not evidence. Prose rules did not converge across reruns, so two rules became orchestrator logic or exact commands. My own first command version produced about 48 false `safe` types and was caught by a spot-check. Still never executed: the directory-scope rule, `--dry-run`, `--fix`, and the styles-tests and deps-config scanners after the 2.13.2 edits. Scanners still put notes into findings blocks (cosmetic). Two leftovers from a late rerun: test-only line extents are sometimes wrong (`18-19` for a function whose 14-line doc comment was claimed included; one `lines: unknown` on a Drizzle table), which `--dry-run` would show; and very long De-export output overflows despite the 50-line cap (list cut off, total estimated).
 

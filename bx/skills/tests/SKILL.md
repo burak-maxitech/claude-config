@@ -339,7 +339,7 @@ Read `references/scan-economics.md`, then dispatch the `test-economics` subagent
 
 ## Step 5 — Consolidate, Filter, Score
 
-After all three subagents return:
+After all three subagents have reported (in interactive sessions they start in the background and arrive as separate notifications; wait for the last one):
 
 1. **Certainty gate.** Drop findings with `certainty < 0.5` unless `severity = high` OR `deletable_lines >= 20` OR `coverage_gap_lines >= 50`. Big wins on either axis earn a pass through the filter so the user can review uncertain-but-impactful candidates.
 2. **Deduplicate.**

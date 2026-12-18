@@ -275,7 +275,7 @@ on pre-v2 repos. The full breakdown — including what `--full` adds — lives i
 
 ### /bx:review
 
-**When:** Before committing, or to check specific code, when you want more rigor than the built-in `/code-review` (which is fine for routine diffs but does not run a pre-review codebase-convention scan — since v2.1.290 it reports CLAUDE.md-rule and cleanup findings at medium effort on Opus/Sonnet 5.5, while `/bx:review` samples the codebase's actual patterns — and cannot run `--security`/`--verify`/`--fix`).
+**When:** Before committing, or to check specific code, when you want more rigor than the built-in `/code-review` (which is fine for routine diffs but does not run a pre-review codebase-convention scan — since v2.1.328 it reports only bugs and CLAUDE.md-rule violations on most models, with cleanup findings moved to `/simplify`, while `/bx:review` samples the codebase's actual patterns — and cannot run `--security`/`--verify`/`--fix`).
 
 **Usage:**
 ```bash
@@ -799,9 +799,9 @@ Claude Code ships a built-in `/loop` skill for running a prompt or slash command
 /loop /bx:review                 # omit interval — model self-paces
 ```
 
-Two important caveats: `/loop` is **session-scoped** — it dies when the Claude Code session closes — and recurring jobs **auto-expire after 3 days** even if the session lives longer. Don't use it as a replacement for a real cron job or scheduled remote agent (see `/schedule` for persistent scheduling).
+Two important caveats: `/loop` is **session-scoped** — it dies when the Claude Code session closes — and recurring jobs run for **up to 30 days** (7 before v2.1.330) while the session stays open; Claude says when they end. Don't use it as a replacement for a real cron job or scheduled remote agent (see `/schedule` for persistent scheduling).
 
-**Partially confirmed caveat — smoke-test `/loop` before relying on it.** Ten of the twelve `bx` skills set `disable-model-invocation: true` (`/bx:plan` and `/bx:save` are model-invocable, so Claude can run them itself). Anthropic's code-review docs now state this outright for scheduled tasks: "`/code-review` is marked `disable-model-invocation`, so if you set it as a scheduled task's prompt, Claude reads it as plain text instead of running the review" — for `/schedule`-style scheduled tasks this is documented behavior, not speculation. Whether `/loop` (session-scoped, a different mechanism) shares it is still unverified — but if `/loop /bx:review` or `/loop /bx:clean --dry-run` appears to do nothing, that flag is the first thing to check.
+**Partially confirmed caveat — smoke-test `/loop` before relying on it.** Ten of the twelve `bx` skills set `disable-model-invocation: true` (`/bx:plan` and `/bx:save` are model-invocable, so Claude can run them itself). Anthropic's code-review docs now state this outright for scheduled tasks: "`/code-review` is marked `disable-model-invocation`, so if you set it as a scheduled task's prompt, Claude reads it as plain text instead of running the review" — for `/schedule`-style scheduled tasks this is documented behavior, not speculation. Whether `/loop` (session-scoped, a different mechanism) shares it is still unverified — but if `/loop /bx:review` or `/loop /bx:clean --dry-run` appears to do nothing, that flag is the first thing to check. Since v2.1.325 there is a second cause: `/loop` and scheduled tasks ask before running a skill that declares `allowed-tools` or hooks, which every `bx` skill does. An unattended loop stops at that prompt unless `Skill(<name>)` for the skill is in `permissions.allow`.
 
 **Do not build a custom `/loop` skill in this repo.** The built-in already covers this use case; re-implementing it in the `bx` plugin would be waste.
 

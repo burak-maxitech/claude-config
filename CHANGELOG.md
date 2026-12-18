@@ -2,6 +2,18 @@
 
 All notable changes to the `bx` plugin, newest first. Versioning follows [semver](https://semver.org). The `version` field in `bx/.claude-plugin/plugin.json` is the plugin's **update cache key**: users receive an update only when it changes, so every change under `bx/` must bump it (automated by `/bx:save`'s commit checkpoint).
 
+## 2.22.1 — 2026-12-17
+
+Changes from the first real `/bx:evolve` run on 2.22.0 and its `--fix` pass.
+
+### Changed
+- The consolidation step of `/bx:arch`, `/bx:tests`, `/bx:clean`, `/bx:seo` and `/bx:evolve` now says to wait until every dispatched subagent has reported. In interactive sessions subagents start in the background and arrive as separate notifications (docs: sub-agents); the run that found this saw all three lanes arrive that way.
+- `/bx:evolve` docs allowlist: added `cross-session-messaging`, `worktrees`, `plugins/publish` and `cli`. `plugin-dependencies` was declined because bx declares no dependencies.
+- `capabilities.json` regenerated: 435 → 461 strings (`/bx:parallel`, and the `/bx:seo` AskUserQuestion and Playwright tools).
+
+### Docs
+- README.md and workflow.md: built-in `/code-review` reports bugs and CLAUDE.md violations only since v2.1.328; `/loop` jobs run up to 30 days since v2.1.330; `/loop` and scheduled tasks ask before running a skill that declares `allowed-tools` since v2.1.325.
+
 ## 2.22.0 — 2026-12-17
 
 `/bx:evolve`: Step 3 (consolidate, hash, match against the decision log) and Step 6 (watermark advance) are now a script, not prose the orchestrator carries out by hand.

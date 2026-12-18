@@ -10,7 +10,7 @@
         "plugin-cache-staleness-skills-run-from-cache-a-bx-push-without-a-version-bump-reaches-no-user"
       ],
       "first_seen": "2026-06-10",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "open-upstream-findings",
@@ -28,7 +28,7 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-20",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "bx-evolve-step-applied-branch",
@@ -73,7 +73,7 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-20",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "simplify-follow-up-move-part",
@@ -82,7 +82,7 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-20",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "resume-bx-webdesign-kaanarik-past",
@@ -91,13 +91,13 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-20",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "real-bx-seo-against-burakarik-com",
       "text": "Real `/bx:seo` run against burakarik.com",
       "source": "status-md",
-      "status": "active",
+      "status": "retired",
       "aliases": [],
       "first_seen": "2026-10-20",
       "last_seen": "2026-10-28"
@@ -111,7 +111,7 @@
         "bx-health-never-run-end-to-end"
       ],
       "first_seen": "2026-10-20",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "plugin-packaging-leftovers",
@@ -138,10 +138,10 @@
       "id": "bx-seo-deferred-items",
       "text": "`/bx:seo` deferred items",
       "source": "status-md",
-      "status": "retired",
+      "status": "active",
       "aliases": [],
       "first_seen": "2026-10-20",
-      "last_seen": "2026-10-20"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "commit-regression-tests-concurrency",
@@ -193,7 +193,7 @@
         "tiering-phase"
       ],
       "first_seen": "2026-10-20",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "upstream-decision-open-deferred",
@@ -202,7 +202,7 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-21",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "2120-text-verified-only-first",
@@ -238,7 +238,7 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "bx-clean-real-repos-2026-10-23",
@@ -247,7 +247,7 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "bx-tests-2-15-0-scripts-verified",
@@ -256,13 +256,13 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "install-2-15-0",
       "text": "Install bx 2.15.0",
       "source": "status-md",
-      "status": "active",
+      "status": "retired",
       "aliases": [],
       "first_seen": "2026-10-28",
       "last_seen": "2026-10-28"
@@ -274,7 +274,7 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "maxitech-concierge-follow-ups-repo",
@@ -283,16 +283,52 @@
       "status": "active",
       "aliases": [],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-10-28"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "bx-evolve-2-12-x-follow-ups",
       "text": "`/bx:evolve` 2.12.x follow-ups",
       "source": "status-md",
-      "status": "active",
+      "status": "retired",
       "aliases": [],
       "first_seen": "2026-10-28",
       "last_seen": "2026-10-28"
+    },
+    {
+      "id": "2-18-0-size-budget-rehearsed",
+      "text": "bx 2.18.0 size budget: rehearsed on a fixture, one real run, most branches unrun (S70, 2026-11-20)",
+      "source": "claude-md",
+      "status": "active",
+      "aliases": [],
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18"
+    },
+    {
+      "id": "2-20-0-2-21-0-shipped-without",
+      "text": "bx 2.20.0 and 2.21.0 shipped without an end-to-end run (S71, 2026-11-20)",
+      "source": "claude-md",
+      "status": "active",
+      "aliases": [],
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18"
+    },
+    {
+      "id": "read-horowell-full-history",
+      "text": "Read horowell's `--full` history for size-budget defects",
+      "source": "status-md",
+      "status": "active",
+      "aliases": [],
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18"
+    },
+    {
+      "id": "bx-evolve-2-22-0",
+      "text": "Run `/bx:evolve` on 2.22.0",
+      "source": "status-md",
+      "status": "active",
+      "aliases": [],
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18"
     }
   ]
 }

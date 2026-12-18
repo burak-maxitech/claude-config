@@ -291,3 +291,22 @@
 
 **Next session should:**
 - Update the installed plugin and run `/bx:evolve` for real on 2.22.0
+
+### Session 73 - 2026-12-17
+**What happened:**
+- `/bx:resume`, then the first real `/bx:evolve` run on 2.22.0 (the `bx:seo` argument is not a flag; the user chose a plain whole-plugin run and regenerating `capabilities.json` first, 435 → 461).
+- Lanes: changelog ok (32 published releases 2.1.314 → 2.1.352, 4 findings, 6 discards), docs ok (25 of 25 pages, inventory changed, 1 finding), community ok (2 candidates). `consolidate.py` exit 0, state valid; watermark 2.1.352 / 2026-12-18 (UTC).
+- Two mechanical matches joined unrelated concerns: the background-subagent docs finding re-raised applied `9ee52ef3` (the `Task` → `Agent` rename) by `source_url`; the `/plugin` "Update now" finding landed on deferred `0ed1e605` (skills-dir plugins) by pain id.
+- `/bx:evolve --fix` with all lanes current: 4 findings applied (`91c6c696`, `9ee52ef3`, `15009e68`, `ef3aef50`), 4 allowlist rows added, `plugin-dependencies` declined. The prior run's candidates were passed through the orchestrator slot because `--fix` does not persist them; verdicts were written by a JSON round-trip script, not by hand.
+- Pain registry: 18 active / 17 retired (4 new, `bx-seo-deferred-items` reactivated, 3 retired). bx 2.22.1.
+
+**Files created/modified:**
+- `README.md`, `workflow.md` - `/code-review` scope (v2.1.328), `/loop` 30-day limit (v2.1.330), `/loop` permission prompt (v2.1.325)
+- `bx/skills/{arch,tests,clean,seo,evolve}/SKILL.md` - consolidation step waits for every background subagent to report
+- `bx/skills/evolve/references/scan-docs.md` - four allowlist rows (`cross-session-messaging`, `worktrees`, `plugins/publish`, `cli`)
+- `bx/skills/evolve/capabilities.json` - regenerated, 461 strings
+- `docs/upstream/state.json`, `docs/upstream/pain-points.json` - decision log, watermark, registry
+
+**Next session should:**
+- Fix the two mis-joined matches in `consolidate.py` and persist `allowlist_candidates` into `--fix` (Next Steps 4)
+- Push 2.22.1, then Next Steps 1 (horowell `--full` history, then the `/bx:seo` end-to-end run)

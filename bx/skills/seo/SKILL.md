@@ -1345,7 +1345,7 @@ When `gsc_mode: disabled`, do not dispatch the 4th agent — only dispatch 3.
 
 ## Step 6 — Consolidate + Score
 
-After all subagents return (3 by default, 4 when GSC mode enabled):
+After all subagents have reported (3 by default, 4 when GSC mode enabled; in interactive sessions they start in the background and arrive as separate notifications, so wait for the last one):
 
 ### 6.0 — GSC consolidation passes (only when `gsc_mode: enabled`)
 

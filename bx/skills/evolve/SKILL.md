@@ -116,7 +116,7 @@ Instruct each agent to **first Read** its own scan reference file (`upstream-cha
 
 ## Step 3 — Consolidate (one script run)
 
-After every dispatched lane has returned, consolidation is a single run of `bx/skills/evolve/scripts/consolidate.py`. Until bx 2.22.0 this step was prose the orchestrator carried out by hand: a dedup pass, two hashes per finding, a three-level lookup against the decision log and six decision branches. It is deterministic work on JSON, a hand-join was already needed once (S61), and this repo's experience is that prose rules of this kind do not converge across reruns. **Do not redo any of it by hand, and do not edit `docs/upstream/state.json` yourself in this step.** 3.3 lists the rules so the result can be read and the script reviewed.
+After every dispatched lane has reported (in interactive sessions lanes start in the background and arrive as separate notifications; wait for the last one), consolidation is a single run of `bx/skills/evolve/scripts/consolidate.py`. Until bx 2.22.0 this step was prose the orchestrator carried out by hand: a dedup pass, two hashes per finding, a three-level lookup against the decision log and six decision branches. It is deterministic work on JSON, a hand-join was already needed once (S61), and this repo's experience is that prose rules of this kind do not converge across reruns. **Do not redo any of it by hand, and do not edit `docs/upstream/state.json` yourself in this step.** 3.3 lists the rules so the result can be read and the script reviewed.
 
 ### 3.1 — Save the lane output
 

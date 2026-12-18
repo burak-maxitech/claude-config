@@ -84,7 +84,7 @@ Dispatch the `cleanup-deps-config` subagent with the shared block, `Scan file: <
 
 ## Step 2 — Consolidate & Deduplicate
 
-After all agents return:
+After all agents have reported (in interactive sessions they start in the background and arrive as separate notifications; wait for the last one):
 
 1. **Deduplicate** — An unused file containing dead code should appear once (in "Unused Files", not also in "Dead Code")
 2. **Cross-reference** — If a dependency is unused AND the only file importing it is also unused, group them together

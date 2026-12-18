@@ -224,7 +224,7 @@ This agent asks a different question from the other four: not "is this hard to r
 
 ## Step 5 — Consolidate, Filter, Score
 
-After all five subagents return. **Run these in the order given — the order is load-bearing**, and
+After all five subagents have reported (in interactive sessions they start in the background and arrive as separate notifications; wait for the last one). **Run these in the order given — the order is load-bearing**, and
 each sub-step names what it consumes.
 
 ### 5.1 Sanity gate (complexity delta)

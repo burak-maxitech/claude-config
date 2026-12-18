@@ -300,3 +300,6 @@
 - [x] `/bx:parallel` skill and `/bx:save` Parallel Path with `--no-land` (bx 2.21.0, S71) - `bx/skills/parallel/`, `bx/skills/save/references/mode-update.md`
 - [x] `/bx:evolve` docs probe strips the site preamble before hashing (bx 2.21.1, S72) - `bx/skills/evolve/scripts/docs-page-hashes.py`, `bx/skills/evolve/tests/test_docs_page_hashes.py`
 - [x] `/bx:evolve` Step 3 consolidation and watermark advance as a script (bx 2.22.0, S72) - `bx/skills/evolve/scripts/consolidate.py`, `bx/skills/evolve/tests/test_consolidate.py`, `bx/skills/evolve/SKILL.md`, `bx/skills/evolve/references/state-schema.md`
+- [x] First real `/bx:evolve` run on bx 2.22.0 (S73): 32 releases, 25 docs pages, 5 findings, 5 allowlist candidates; `consolidate.py` exit 0 - docs/upstream/state.json, docs/upstream/pain-points.json
+- [x] Regenerated the pinned capability inventory, 435 → 461 (S73) - bx/skills/evolve/capabilities.json
+- [x] `/bx:evolve --fix` pass (S73): 4 findings applied, 4 allowlist rows added, bx 2.22.1 - README.md, workflow.md, bx/skills/{arch,tests,clean,seo,evolve}/SKILL.md, bx/skills/evolve/references/scan-docs.md
