@@ -419,6 +419,7 @@ claude-config/                         # marketplace repo
 | [CLAUDE.md](CLAUDE.md) | AI session context — overview, key decisions, known issues (schema v2; see below) |
 | [Workflow.md](Workflow.md) | Detailed personal workflow guide |
 | [docs/](docs/) | Reference files (session state, session history, decisions, completed work) |
+| [NAS Plex launcher](docs/nas-plex-launcher.md) | Optional DSM-host `cc` wrapper with idle-only Plex stop and coordinated restore |
 
 See `Workflow.md` for full usage guide.
 
