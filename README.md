@@ -57,6 +57,23 @@ Add-Content $PROFILE 'function cc { & "C:\Development\projects\claude-config\.cl
 
 The Windows launcher runs on both PowerShell 7 (`pwsh`) and the built-in Windows PowerShell 5.1.
 
+For a Linux container on a NAS with projects mounted at `/workspace`, clone this
+repo at `/workspace/claude-config` and add the following alias to the container
+user's `~/.bashrc`:
+
+```bash
+alias cc='CC_GIT_ONLY=1 CC_GIT_FF_ONLY=1 bash /workspace/claude-config/.claude/scripts/start-claude.sh'
+```
+
+The Bash launcher defaults to the directory containing the `claude-config`
+checkout; set `CC_PROJECTS_ROOT` to override it. `CC_GIT_ONLY=1` limits the
+picker to Git projects, and `CC_GIT_FF_ONLY=1` prevents automatic merge commits
+while syncing them. Both options are off by default. The launcher uses `claude
+update` for native installations and checks/updates the active npm-global
+Claude Code package through npm instead. Configure npm's global prefix to a
+user-writable, persistent directory in a container (e.g. `npm config set prefix
+"$HOME/.local"` with `$HOME/.local/bin` on `PATH`). No local script copy is needed.
+
 Then start any session with:
 
 ```bash

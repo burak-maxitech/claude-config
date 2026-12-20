@@ -12,8 +12,14 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-PROJECTS_ROOT="$HOME/Development/projects"
-CONFIG_REPO="$PROJECTS_ROOT/claude-config"
+# The checkout's parent is the default projects directory (including /workspace
+# in a NAS container). Override when projects live elsewhere.
+CONFIG_REPO="$(cd "$SCRIPT_DIR/../.." && pwd)"
+PROJECTS_ROOT="${CC_PROJECTS_ROOT:-$(dirname "$CONFIG_REPO")}"
+git_pull_args=(pull --stat)
+if [ "${CC_GIT_FF_ONLY:-0}" = 1 ]; then
+    git_pull_args+=(--ff-only)
+fi
 
 # --- Colors ---
 YELLOW='\033[1;33m'; GREEN='\033[0;32m'; RED='\033[0;31m'
@@ -27,7 +33,13 @@ if [ -z "$PROJECT_NAME" ]; then
     projects=()
     while IFS= read -r dir; do
         projects+=("$dir")
-    done < <(find "$PROJECTS_ROOT" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort)
+    done < <(
+        if [ "${CC_GIT_ONLY:-0}" = 1 ]; then
+            find "$PROJECTS_ROOT" -mindepth 1 -maxdepth 1 -type d -exec test -e '{}/.git' \; -exec basename {} \;
+        else
+            find "$PROJECTS_ROOT" -mindepth 1 -maxdepth 1 -type d -exec basename {} \;
+        fi | sort
+    )
 
     if [ "${#projects[@]}" -eq 0 ]; then
         echo -e "${RED}No projects found in $PROJECTS_ROOT. Exiting.${RESET}"
@@ -55,14 +67,18 @@ fi
 
 PROJECT_PATH="$PROJECTS_ROOT/$PROJECT_NAME"
 [ -d "$PROJECT_PATH" ] || { echo -e "${RED}Project not found: $PROJECT_PATH${RESET}"; exit 1; }
+if [ "${CC_GIT_ONLY:-0}" = 1 ] && [ ! -e "$PROJECT_PATH/.git" ]; then
+    echo -e "${RED}Not a git project: $PROJECT_PATH${RESET}"
+    exit 1
+fi
 
 # --- Step 1: Sync the bx toolkit (dev clone + installed plugin) ---
 echo -e "\n${YELLOW}[1/5] Syncing bx toolkit...${RESET}"
 # 1a. Refresh the local dev clone if present (only matters when you edit skills)
 # Show the diffstat (drop --quiet) and let errors through (drop 2>/dev/null) so a
 # failed pull is visible instead of silently reported as "synced".
-if [ -d "$CONFIG_REPO/.git" ]; then
-    if git -C "$CONFIG_REPO" pull --stat; then
+if [ -e "$CONFIG_REPO/.git" ]; then
+    if git -C "$CONFIG_REPO" "${git_pull_args[@]}"; then
         echo -e "  ${GREEN}claude-config clone synced.${RESET}"
     else
         echo -e "  ${DIM}Could not pull claude-config clone (continuing).${RESET}"
@@ -98,9 +114,9 @@ fi
 # --- Step 3: Navigate to project and pull ---
 echo -e "${YELLOW}[3/5] Opening project: $PROJECT_NAME${RESET}"
 cd "$PROJECT_PATH"
-if [ -d ".git" ]; then
+if [ -e ".git" ]; then
     echo -e "  ${GRAY}Pulling latest changes...${RESET}"
-    if git pull --stat; then
+    if git "${git_pull_args[@]}"; then
         echo -e "  ${GREEN}Project synced.${RESET}"
     else
         echo -e "  ${DIM}Could not pull (continuing with local state).${RESET}"
@@ -111,7 +127,7 @@ fi
 
 # --- Step 4: Update Claude Code ---
 echo -e "${YELLOW}[4/5] Checking for Claude Code updates...${RESET}"
-if ! claude update 2>&1 | while read -r line; do echo -e "  ${GRAY}$line${RESET}"; done; then
+if ! bash "$SCRIPT_DIR/claude-code-update.sh" 2>&1 | while IFS= read -r line; do printf '  %b%s%b\n' "$GRAY" "$line" "$RESET"; done; then
     echo -e "  ${DIM}Could not check for updates.${RESET}"
 fi
 
